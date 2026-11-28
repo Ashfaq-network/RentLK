@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
-const SITE = 'RentLK'
-const BASE = 'https://rentlk.lk'
+const SITE = 'LankaRent'
+const BASE = 'https://lankarent.lk'
 const DEFAULT_DESC =
   "Rent cameras, power tools, camping gear and event equipment from trusted providers across Sri Lanka."
 const DEFAULT_IMAGE = `${BASE}/og-cover.svg`

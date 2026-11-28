@@ -7,7 +7,7 @@ import Seo from '@components/Seo'
 
 const benefits = [
   ['Get discovered', 'Customers browsing your category find you by area and item.'],
-  ['Zero commission', 'You keep 100% of every rental. RentLK never takes a cut.'],
+  ['Zero commission', 'You keep 100% of every rental. LankaRent never takes a cut.'],
   ['You stay in control', 'Set your own prices, deposit and availability. No forced bookings.'],
 ]
 
@@ -34,7 +34,7 @@ export default function ListGear() {
 
   return (
     <div className="pt-28 md:pt-32">
-      <Seo title="List your gear" description="List your rental business or gear on RentLK for free and get discovered by customers across Sri Lanka." path="/list-gear" />
+      <Seo title="List your gear" description="List your rental business or gear on LankaRent for free and get discovered by customers across Sri Lanka." path="/list-gear" />
       <section className="container-x">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>

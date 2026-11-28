@@ -23,7 +23,7 @@ function ProviderRow({ provider, item, index, forceReveal }) {
   const [revealed, setRevealed] = useState(false)
   const show = revealed || forceReveal
   const waMessage = encodeURIComponent(
-    `Hi ${provider.name}, I found you on RentLK. I'd like to rent "${item.name}". Is it available?`
+    `Hi ${provider.name}, I found you on LankaRent. I'd like to rent "${item.name}". Is it available?`
   )
 
   return (
@@ -146,7 +146,7 @@ export default function ItemDetail() {
     <div className="pt-24 md:pt-28">
       <Seo
         title={`${item.name} for rent in Sri Lanka`}
-        description={`Rent ${item.name} from ${providers.length} providers in Sri Lanka. Compare contacts, call or WhatsApp directly on RentLK.`}
+        description={`Rent ${item.name} from ${providers.length} providers in Sri Lanka. Compare contacts, call or WhatsApp directly on LankaRent.`}
         path={`/item/${item.slug}`}
       />
       <div className="container-x">
@@ -258,10 +258,10 @@ export default function ItemDetail() {
               </button>
               <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-relaxed text-muted">
                 <Info size={13} className="mt-0.5 shrink-0" />
-                RentLK doesn't handle payments. You agree terms directly with the provider.
+                LankaRent doesn't handle payments. You agree terms directly with the provider.
               </p>
               <a
-                href={`mailto:rootashfaq@gmail.com?subject=${encodeURIComponent(`Incorrect listing: ${item.name}`)}&body=${encodeURIComponent(`Item: ${item.name}\nURL: https://rentlk.lk/item/${item.slug}\nIssue: `)}`}
+                href={`mailto:rootashfaq@gmail.com?subject=${encodeURIComponent(`Incorrect listing: ${item.name}`)}&body=${encodeURIComponent(`Item: ${item.name}\nURL: https://lankarent.lk/item/${item.slug}\nIssue: `)}`}
                 className="mt-3 inline-block text-[11px] text-muted underline decoration-line hover:text-ink"
               >
                 Report incorrect listing

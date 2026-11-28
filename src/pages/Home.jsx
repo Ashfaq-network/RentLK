@@ -172,7 +172,7 @@ export default function Home() {
                   </div>
 
                   <div className="rounded-2xl bg-accent p-4 text-ink">
-                    <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink/60">RentLK</div>
+                    <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink/60">LankaRent</div>
                     <div className="mt-1 text-lg font-extrabold tracking-tight">Rent anything. Own nothing.</div>
                   </div>
                 </div>
@@ -296,7 +296,7 @@ export default function Home() {
       <section className="py-20">
         <div className="container-x">
           <div className="mx-auto max-w-xl text-center">
-            <span className="eyebrow justify-center">Why RentLK</span>
+            <span className="eyebrow justify-center">Why LankaRent</span>
             <h2 className="display mt-3 text-3xl text-ink sm:text-4xl">
               Built for trust, not transactions.
             </h2>
@@ -334,7 +334,7 @@ export default function Home() {
               <h2 className="display mt-3 text-3xl text-ink sm:text-4xl">Three steps. Zero hassle.</h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-muted">
-              RentLK is a directory that connects you straight to rental providers. No accounts,
+              LankaRent is a directory that connects you straight to rental providers. No accounts,
               no booking fees, no waiting.
             </p>
           </div>
@@ -412,7 +412,7 @@ export default function Home() {
                   Have gear sitting idle? Put it to work.
                 </h2>
                 <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/75">
-                  List your cameras, tools or equipment on RentLK for free and get discovered by
+                  List your cameras, tools or equipment on LankaRent for free and get discovered by
                   customers across Sri Lanka. You keep 100% of every rental.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">

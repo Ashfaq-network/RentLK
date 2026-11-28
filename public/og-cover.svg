@@ -3,10 +3,10 @@
   <rect x="40" y="40" width="1120" height="550" rx="28" fill="#ffffff" stroke="#e4e4e0"/>
   <rect x="80" y="80" width="72" height="72" rx="18" fill="#111111"/>
   <text x="116" y="128" text-anchor="middle" font-size="42" font-family="Arial, sans-serif" font-weight="700" fill="#c8f135">R</text>
-  <text x="170" y="128" font-size="44" font-family="Arial, sans-serif" font-weight="700" fill="#111111">RentLK</text>
+  <text x="170" y="128" font-size="44" font-family="Arial, sans-serif" font-weight="700" fill="#111111">LankaRent</text>
   <text x="80" y="260" font-size="76" font-family="Arial, sans-serif" font-weight="800" fill="#111111">Rent anything.</text>
   <rect x="80" y="292" width="430" height="28" fill="#c8f135" opacity="0.75"/>
   <text x="80" y="350" font-size="76" font-family="Arial, sans-serif" font-weight="800" fill="#111111">Own nothing.</text>
   <text x="80" y="420" font-size="30" font-family="Arial, sans-serif" fill="#666660">Cameras, tools, camping &amp; event gear across Sri Lanka.</text>
-  <text x="80" y="510" font-size="22" font-family="Arial, sans-serif" fill="#111111">rentlk.lk</text>
+  <text x="80" y="510" font-size="22" font-family="Arial, sans-serif" fill="#111111">lankarent.lk</text>
 </svg>

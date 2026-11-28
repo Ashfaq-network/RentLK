@@ -12,15 +12,15 @@ const values = [
 export default function About() {
   return (
     <div className="pt-28 md:pt-32">
-      <Seo title="About RentLK" description="RentLK is a Sri Lanka rental directory connecting people with local providers for cameras, tools, camping and event gear." path="/about" />
+      <Seo title="About LankaRent" description="LankaRent is a Sri Lanka rental directory connecting people with local providers for cameras, tools, camping and event gear." path="/about" />
       <section className="container-x">
         <div className="max-w-3xl">
-          <span className="eyebrow">About RentLK</span>
+          <span className="eyebrow">About LankaRent</span>
           <h1 className="display mt-3 text-4xl text-ink sm:text-5xl">
             Why buy it, when you can <span className="text-gradient">rent it?</span>
           </h1>
           <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
-            RentLK is a directory that helps people across Sri Lanka find and rent the things they
+            LankaRent is a directory that helps people across Sri Lanka find and rent the things they
             only need occasionally — cameras, tools, camping gear and event equipment — from local
             providers they can trust.
           </p>
@@ -80,7 +80,7 @@ export default function About() {
         <div className="mx-auto mt-10 flex max-w-3xl items-start gap-3 rounded-2xl border border-line bg-accent-soft p-5 text-xs leading-relaxed text-muted">
           <Info size={16} className="mt-0.5 shrink-0 text-ink" />
           <p>
-            Provider names and contact details on RentLK are compiled from publicly available
+            Provider names and contact details on LankaRent are compiled from publicly available
             business listings and websites. While we do our best to keep them current, availability
             and pricing change. Always confirm directly with the provider before renting, and never
             pay a deposit without verifying the business.

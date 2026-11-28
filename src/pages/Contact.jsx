@@ -9,7 +9,7 @@ const faqs = [
     a: 'Find the item you need, open its page and reveal the provider contact numbers. Call or WhatsApp them to confirm availability, price and pickup or delivery.',
   },
   {
-    q: 'Does RentLK take a payment or deposit?',
+    q: 'Does LankaRent take a payment or deposit?',
     a: 'No. We are a directory. All payments, deposits and rental terms are agreed directly between you and the provider.',
   },
   {
@@ -29,13 +29,13 @@ export default function Contact() {
 
   const onSubmit = (e) => {
     e.preventDefault()
-    window.location.href = `mailto:rootashfaq@gmail.com?subject=${encodeURIComponent(form.subject || 'RentLK contact')}&body=${encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)}`
+    window.location.href = `mailto:rootashfaq@gmail.com?subject=${encodeURIComponent(form.subject || 'LankaRent contact')}&body=${encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)}`
     setSent(true)
   }
 
   return (
     <div className="pt-28 md:pt-32">
-      <Seo title="Contact RentLK" description="Contact RentLK for support, listing corrections, provider listings, or rental requests in Sri Lanka." path="/contact" />
+      <Seo title="Contact LankaRent" description="Contact LankaRent for support, listing corrections, provider listings, or rental requests in Sri Lanka." path="/contact" />
       <section className="container-x">
         <div className="max-w-2xl">
           <span className="eyebrow">Get in touch</span>

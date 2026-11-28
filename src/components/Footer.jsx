@@ -73,7 +73,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-muted md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} RentLK. Built in Sri Lanka.</p>
+          <p>© {new Date().getFullYear()} LankaRent. Built in Sri Lanka.</p>
           <p className="max-w-xl md:text-right">
             Provider details are compiled from publicly available business listings. Always
             confirm availability, pricing and terms directly before renting.

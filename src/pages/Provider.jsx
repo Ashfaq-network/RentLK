@@ -22,13 +22,13 @@ export default function Provider() {
     )
   }
 
-  const waMessage = encodeURIComponent(`Hi ${provider.name}, I found you on RentLK. I'd like to ask about your rental availability.`)
+  const waMessage = encodeURIComponent(`Hi ${provider.name}, I found you on LankaRent. I'd like to ask about your rental availability.`)
 
   return (
     <div className="pt-28 md:pt-32">
       <Seo
         title={`${provider.name} — Rental Provider in ${provider.area}`}
-        description={`${provider.name} in ${provider.area}. View available rental gear, contact numbers, WhatsApp, and details on RentLK.`}
+        description={`${provider.name} in ${provider.area}. View available rental gear, contact numbers, WhatsApp, and details on LankaRent.`}
         path={`/provider/${provider.id}`}
       />
       <section className="container-x">

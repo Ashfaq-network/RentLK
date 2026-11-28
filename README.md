@@ -1,4 +1,4 @@
-# RentLK
+# LankaRent
 
 Rental directory marketplace for Sri Lanka. Customers browse gear, compare providers, and contact providers directly (call/WhatsApp). No payments/bookings on-platform.
 
@@ -35,7 +35,7 @@ Contact and List Gear forms use `mailto:` (no backend/Formspree).
 - Add env vars in Vercel project settings
 
 ## SEO / Launch checklist
-- Update canonical/domain in `index.html`, `src/components/Seo.jsx`, `public/robots.txt`, `public/sitemap.xml`, `public/og-cover.svg` if not using `https://rentlk.lk`.
+- Update canonical/domain in `index.html`, `src/components/Seo.jsx`, `public/robots.txt`, `public/sitemap.xml`, `public/og-cover.svg` if not using `https://lankarent.lk`.
 - Verify provider phone/WhatsApp/hours before launch (public-sourced data).
 - Add real social/contact details in Footer/Contact.
 - Configure Formspree IDs and analytics ID.
