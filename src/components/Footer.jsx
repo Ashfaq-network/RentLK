@@ -4,7 +4,7 @@ import { categories } from '@data/catalog'
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-line bg-surface">
+    <footer className="mt-24 border-t border-line bg-surface pb-20 lg:pb-0">
       <div className="container-x py-14">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
@@ -41,8 +41,8 @@ export default function Footer() {
             <h4 className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink">Explore</h4>
             <ul className="mt-4 space-y-2.5 text-sm text-muted">
               <li><Link to="/browse" className="hover:text-ink">Browse all</Link></li>
-              <li><a href="/#categories" className="hover:text-ink">Categories</a></li>
-              <li><a href="/#how" className="hover:text-ink">How it works</a></li>
+              <li><Link to="/#categories" className="hover:text-ink">Categories</Link></li>
+              <li><Link to="/#how" className="hover:text-ink">How it works</Link></li>
               <li><Link to="/list-gear" className="hover:text-ink">List your gear</Link></li>
             </ul>
           </div>

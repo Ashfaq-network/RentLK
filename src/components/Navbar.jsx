@@ -32,7 +32,7 @@ export default function Navbar() {
           : 'border-b border-transparent'
       }`}
     >
-      <nav className="container-x flex h-16 items-center justify-between gap-4 md:h-[72px]">
+      <nav className="container-x flex h-16 items-center justify-between gap-3 md:h-[72px]">
         <Link to="/" className="flex items-center gap-2.5">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-ink text-[17px] font-extrabold text-accent shadow-card">
             L
@@ -72,8 +72,8 @@ export default function Navbar() {
           <Link to="/browse" className="btn btn-outline hidden sm:inline-flex">
             <Search size={15} /> Find gear
           </Link>
-          <Link to="/list-gear" className="btn btn-brand">
-            <Plus size={15} /> List your gear
+          <Link to="/list-gear" className="btn btn-brand px-3 text-[12px] sm:px-5 sm:text-[13px]">
+            <Plus size={15} /> <span className="hidden sm:inline">List your gear</span><span className="sm:hidden">List gear</span>
           </Link>
           <button
             onClick={() => setOpen((v) => !v)}

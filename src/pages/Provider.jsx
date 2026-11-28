@@ -55,13 +55,13 @@ export default function Provider() {
               {revealed ? (
                 <>
                   <a href={`tel:${provider.phones[0].replace(/\s/g, '')}`} onClick={() => track('call')} className="btn btn-outline"><Phone size={15} /> {provider.phones[0]}</a>
-                  <a href={`https://wa.me/${provider.wa}?text=${waMessage}`} target="_blank" rel="noreferrer" onClick={() => track('whatsapp')} className="btn btn-brand"><MessageCircle size={15} /> WhatsApp</a>
+                  <a href={`https://wa.me/${provider.wa}?text=${waMessage}`} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp')} className="btn btn-brand"><MessageCircle size={15} /> WhatsApp</a>
                 </>
               ) : (
                 <button onClick={() => { setRevealed(true); track('reveal') }} className="btn btn-brand"><Phone size={15} /> Show contact number</button>
               )}
               {provider.website && (
-                <a href={provider.website} target="_blank" rel="noreferrer" onClick={() => track('website')} className="btn btn-outline">Website <ArrowUpRight size={15} /></a>
+                <a href={provider.website} target="_blank" rel="noopener noreferrer" onClick={() => track('website')} className="btn btn-outline">Website <ArrowUpRight size={15} /></a>
               )}
               <Link to={`/claim-listing?provider=${provider.id}&name=${encodeURIComponent(provider.name)}`} className="btn btn-ghost">Claim/update listing</Link>
             </div>

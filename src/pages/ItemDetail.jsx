@@ -61,24 +61,24 @@ function ProviderRow({ provider, item, index, forceReveal }) {
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           {show ? (
             <>
-              <a href={`tel:${provider.phones[0].replace(/\s/g, '')}`} onClick={() => track('call')} className="btn btn-outline">
+              <a href={`tel:${provider.phones[0].replace(/\s/g, '')}`} onClick={() => track('call')} className="btn btn-outline w-full sm:w-auto">
                 <Phone size={14} /> {provider.phones[0]}
               </a>
               <a
                 href={`https://wa.me/${provider.wa}?text=${waMessage}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 onClick={() => track('whatsapp')}
-                className="btn btn-brand"
+                className="btn btn-brand w-full sm:w-auto"
               >
                 <MessageCircle size={14} /> WhatsApp
               </a>
             </>
           ) : (
-            <button onClick={() => { setRevealed(true); track('reveal') }} className="btn btn-brand">
+            <button onClick={() => { setRevealed(true); track('reveal') }} className="btn btn-brand w-full sm:w-auto">
               <Phone size={14} /> Show number
             </button>
           )}
@@ -102,7 +102,7 @@ function ProviderRow({ provider, item, index, forceReveal }) {
                 <a
                   href={provider.website}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   onClick={() => track('website')}
                   className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
                 >
@@ -166,7 +166,7 @@ export default function ItemDetail() {
   }
 
   return (
-    <div className="pt-24 md:pt-28">
+    <div className="pt-24 pb-24 md:pt-28 lg:pb-0">
       <Seo
         title={`${item.name} for rent in Sri Lanka`}
         description={`Rent ${item.name} from ${providers.length} providers in Sri Lanka. Compare contacts, call or WhatsApp directly on LankaRent.`}
@@ -286,7 +286,7 @@ export default function ItemDetail() {
                 LankaRent doesn't handle payments. You agree terms directly with the provider.
               </p>
               <a
-                href={`mailto:rootashfaq@gmail.com?subject=${encodeURIComponent(`Incorrect listing: ${item.name}`)}&body=${encodeURIComponent(`Item: ${item.name}\nURL: https://lankarent.lk/item/${item.slug}\nIssue: `)}`}
+                href={`mailto:rootashfaq@gmail.com?subject=${encodeURIComponent(`Incorrect listing: ${item.name}`)}&body=${encodeURIComponent(`Item: ${item.name}\nURL: https://lankarent.vercel.app/item/${item.slug}\nIssue: `)}`}
                 className="mt-3 inline-block text-[11px] text-muted underline decoration-line hover:text-ink"
               >
                 Report incorrect listing
