@@ -394,10 +394,10 @@ export default function Home() {
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">
-                {['Colombo', 'Kandy', 'Galle', 'Negombo', 'Jaffna', 'Matara'].map((c) => (
+                {['Colombo', 'Kandy', 'Galle', 'Negombo', 'Kurunegala'].map((c) => (
                   <Link
                     key={c}
-                    to="/browse"
+                    to={`/rent/all/${c.toLowerCase()}`}
                     className="rounded-full border border-line bg-canvas px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-ink hover:text-ink"
                   >
                     {c}
