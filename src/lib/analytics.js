@@ -25,3 +25,9 @@ export function trackPage(path) {
   const ga = import.meta.env.VITE_GA_ID
   if (ga && window.gtag) window.gtag('config', ga, { page_path: path })
 }
+
+export function trackEvent(name, params = {}) {
+  const ga = import.meta.env.VITE_GA_ID
+  if (ga && window.gtag) window.gtag('event', name, params)
+  if (window.plausible) window.plausible(name, { props: params })
+}

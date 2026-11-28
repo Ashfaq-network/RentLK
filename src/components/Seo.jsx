@@ -27,7 +27,19 @@ function upsertLink(rel, href) {
   el.setAttribute('href', href)
 }
 
-export default function Seo({ title, description = DEFAULT_DESC, path = '/', image = DEFAULT_IMAGE, noindex = false }) {
+function upsertJsonLd(id, data) {
+  let el = document.head.querySelector(`script[data-seo="${id}"]`)
+  if (!data) { el?.remove(); return }
+  if (!el) {
+    el = document.createElement('script')
+    el.type = 'application/ld+json'
+    el.dataset.seo = id
+    document.head.appendChild(el)
+  }
+  el.textContent = JSON.stringify(data)
+}
+
+export default function Seo({ title, description = DEFAULT_DESC, path = '/', image = DEFAULT_IMAGE, noindex = false, jsonLd }) {
   useEffect(() => {
     const fullTitle = title ? `${title} | ${SITE}` : `${SITE} — Rent anything. Own nothing.`
     const url = `${BASE}${path}`
@@ -44,7 +56,9 @@ export default function Seo({ title, description = DEFAULT_DESC, path = '/', ima
     upsertMeta('name', 'twitter:description', description)
     upsertMeta('name', 'twitter:image', image)
     upsertLink('canonical', url)
-  }, [title, description, path, image, noindex])
+    upsertJsonLd('page', jsonLd)
+    return () => upsertJsonLd('page', null)
+  }, [title, description, path, image, noindex, jsonLd])
 
   return null
 }

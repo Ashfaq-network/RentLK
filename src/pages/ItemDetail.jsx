@@ -18,6 +18,7 @@ import { getProvider } from '@data/providers'
 import CategoryIcon from '@components/CategoryIcon'
 import ItemCard from '@components/ItemCard'
 import Seo from '@components/Seo'
+import { trackEvent } from '@lib/analytics'
 
 function ProviderRow({ provider, item, index, forceReveal }) {
   const [revealed, setRevealed] = useState(false)
@@ -25,6 +26,7 @@ function ProviderRow({ provider, item, index, forceReveal }) {
   const waMessage = encodeURIComponent(
     `Hi ${provider.name}, I found you on LankaRent. I'd like to rent "${item.name}". Is it available?`
   )
+  const track = (type) => trackEvent('provider_contact', { type, provider: provider.id, item: item.slug })
 
   return (
     <motion.div
@@ -55,27 +57,28 @@ function ProviderRow({ provider, item, index, forceReveal }) {
             <span className="flex items-center gap-1">
               <Clock size={11} /> {provider.hours}
             </span>
-            <span className="text-[11px] text-muted">Verified {provider.lastVerified || 'recently'}</span>
+            <span className="text-[11px] text-muted">Checked {provider.lastVerified || 'recently'}</span>
           </div>
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
           {show ? (
             <>
-              <a href={`tel:${provider.phones[0].replace(/\s/g, '')}`} className="btn btn-outline">
+              <a href={`tel:${provider.phones[0].replace(/\s/g, '')}`} onClick={() => track('call')} className="btn btn-outline">
                 <Phone size={14} /> {provider.phones[0]}
               </a>
               <a
                 href={`https://wa.me/${provider.wa}?text=${waMessage}`}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => track('whatsapp')}
                 className="btn btn-brand"
               >
                 <MessageCircle size={14} /> WhatsApp
               </a>
             </>
           ) : (
-            <button onClick={() => setRevealed(true)} className="btn btn-brand">
+            <button onClick={() => { setRevealed(true); track('reveal') }} className="btn btn-brand">
               <Phone size={14} /> Show number
             </button>
           )}
@@ -89,6 +92,7 @@ function ProviderRow({ provider, item, index, forceReveal }) {
             <a
               key={p}
               href={`tel:${p.replace(/\s/g, '')}`}
+              onClick={() => track('call_alt')}
               className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs text-ink hover:border-ink hover:text-ink"
             >
               <Phone size={11} /> {p}
@@ -99,6 +103,7 @@ function ProviderRow({ provider, item, index, forceReveal }) {
                   href={provider.website}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => track('website')}
                   className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink"
                 >
                   Website <ArrowUpRight size={12} />
@@ -142,12 +147,31 @@ export default function ItemDetail() {
   const related = itemsByCategory(item.category).filter((i) => i.id !== item.id).slice(0, 3)
   const lowest = Math.min(...providers.map((p) => p.rating))
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${item.name} rental providers in Sri Lanka`,
+    itemListElement: providers.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'LocalBusiness',
+        name: p.name,
+        telephone: p.phones[0],
+        address: p.address,
+        areaServed: p.area,
+        url: p.website || `https://lankarent.vercel.app/provider/${p.id}`,
+      },
+    })),
+  }
+
   return (
     <div className="pt-24 md:pt-28">
       <Seo
         title={`${item.name} for rent in Sri Lanka`}
         description={`Rent ${item.name} from ${providers.length} providers in Sri Lanka. Compare contacts, call or WhatsApp directly on LankaRent.`}
         path={`/item/${item.slug}`}
+        jsonLd={jsonLd}
       />
       <div className="container-x">
         <div className="flex flex-wrap items-center gap-1.5 py-5 text-xs text-muted">
@@ -250,6 +274,7 @@ export default function ItemDetail() {
                 onClick={() => {
                   setRevealAll(true)
                   setMobileRevealed(true)
+                  trackEvent('provider_contact', { type: 'reveal_all', item: item.slug })
                   document.getElementById('providers')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 }}
                 className="btn btn-brand mt-5 w-full"
@@ -320,9 +345,9 @@ export default function ItemDetail() {
             <div className="truncate text-sm font-bold text-ink">LKR {item.price.toLocaleString('en-LK')} <span className="font-normal text-muted">/ day</span></div>
           </div>
           {providers[0] && mobileRevealed ? (
-            <a href={`tel:${providers[0].phones[0].replace(/\s/g, '')}`} className="btn btn-brand shrink-0"><Phone size={15} /> Call</a>
+            <a href={`tel:${providers[0].phones[0].replace(/\s/g, '')}`} onClick={() => trackEvent('provider_contact', { type: 'call_mobile', provider: providers[0].id, item: item.slug })} className="btn btn-brand shrink-0"><Phone size={15} /> Call</a>
           ) : (
-            <button onClick={() => { setRevealAll(true); setMobileRevealed(true); document.getElementById('providers')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }} className="btn btn-brand shrink-0"><Phone size={15} /> Get numbers</button>
+            <button onClick={() => { setRevealAll(true); setMobileRevealed(true); trackEvent('provider_contact', { type: 'reveal_all_mobile', item: item.slug }); document.getElementById('providers')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }} className="btn btn-brand shrink-0"><Phone size={15} /> Get numbers</button>
           )}
         </div>
       </div>

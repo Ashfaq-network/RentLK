@@ -5,6 +5,7 @@ import Seo from '@components/Seo'
 import ItemCard from '@components/ItemCard'
 import { providers } from '@data/providers'
 import { items } from '@data/catalog'
+import { trackEvent } from '@lib/analytics'
 
 export default function Provider() {
   const { id } = useParams()
@@ -23,6 +24,7 @@ export default function Provider() {
   }
 
   const waMessage = encodeURIComponent(`Hi ${provider.name}, I found you on LankaRent. I'd like to ask about your rental availability.`)
+  const track = (type) => trackEvent('provider_contact', { type, provider: provider.id, page: 'provider' })
 
   return (
     <div className="pt-28 md:pt-32">
@@ -52,20 +54,20 @@ export default function Provider() {
             <div className="mt-6 flex flex-wrap gap-3">
               {revealed ? (
                 <>
-                  <a href={`tel:${provider.phones[0].replace(/\s/g, '')}`} className="btn btn-outline"><Phone size={15} /> {provider.phones[0]}</a>
-                  <a href={`https://wa.me/${provider.wa}?text=${waMessage}`} target="_blank" rel="noreferrer" className="btn btn-brand"><MessageCircle size={15} /> WhatsApp</a>
+                  <a href={`tel:${provider.phones[0].replace(/\s/g, '')}`} onClick={() => track('call')} className="btn btn-outline"><Phone size={15} /> {provider.phones[0]}</a>
+                  <a href={`https://wa.me/${provider.wa}?text=${waMessage}`} target="_blank" rel="noreferrer" onClick={() => track('whatsapp')} className="btn btn-brand"><MessageCircle size={15} /> WhatsApp</a>
                 </>
               ) : (
-                <button onClick={() => setRevealed(true)} className="btn btn-brand"><Phone size={15} /> Show contact number</button>
+                <button onClick={() => { setRevealed(true); track('reveal') }} className="btn btn-brand"><Phone size={15} /> Show contact number</button>
               )}
               {provider.website && (
-                <a href={provider.website} target="_blank" rel="noreferrer" className="btn btn-outline">Website <ArrowUpRight size={15} /></a>
+                <a href={provider.website} target="_blank" rel="noreferrer" onClick={() => track('website')} className="btn btn-outline">Website <ArrowUpRight size={15} /></a>
               )}
             </div>
             {revealed && provider.phones.length > 1 && (
               <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
                 {provider.phones.slice(1).map((p) => (
-                  <a key={p} href={`tel:${p.replace(/\s/g, '')}`} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs text-ink hover:border-ink"><Phone size={11} /> {p}</a>
+                  <a key={p} href={`tel:${p.replace(/\s/g, '')}`} onClick={() => track('call_alt')} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs text-ink hover:border-ink"><Phone size={11} /> {p}</a>
                 ))}
               </div>
             )}

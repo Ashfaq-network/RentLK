@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Star, Users } from 'lucide-react'
+import { ArrowUpRight, BadgeCheck, Star, Users } from 'lucide-react'
 import CategoryIcon from './CategoryIcon'
 import { getCategory, formatLKR } from '@data/catalog'
 import { getProvider } from '@data/providers'
@@ -10,6 +10,12 @@ export default function ItemCard({ item, index = 0 }) {
   const providers = item.providerIds.map(getProvider).filter(Boolean)
   const rating =
     providers.reduce((sum, p) => sum + p.rating, 0) / (providers.length || 1)
+  const verifiedCount = providers.filter((p) => p.verified).length
+  const lastVerified = providers
+    .map((p) => p.lastVerified)
+    .filter(Boolean)
+    .sort()
+    .at(-1)
 
   return (
     <motion.div
@@ -61,7 +67,9 @@ export default function ItemCard({ item, index = 0 }) {
 
           <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-[11.5px] text-muted">
             <span className="flex items-center gap-1.5">
-              <Users size={13} /> {providers.length} providers
+              {verifiedCount > 0 ? <BadgeCheck size={13} className="text-green" /> : <Users size={13} />}
+              {verifiedCount > 0 ? `${verifiedCount} verified` : `${providers.length} providers`}
+              {lastVerified ? <span className="text-muted/70">· checked {lastVerified}</span> : null}
             </span>
             <span className="font-medium text-ink opacity-0 transition-opacity group-hover:opacity-100">
               View details

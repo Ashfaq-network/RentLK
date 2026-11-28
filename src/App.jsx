@@ -16,6 +16,7 @@ const Contact = lazy(() => import('@pages/Contact'))
 const NotFound = lazy(() => import('@pages/NotFound'))
 const Privacy = lazy(() => import('@pages/Privacy'))
 const Terms = lazy(() => import('@pages/Terms'))
+const Faq = lazy(() => import('@pages/Faq'))
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -67,6 +68,7 @@ export default function App() {
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
+              <Route path="/faq" element={<Faq />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

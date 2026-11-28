@@ -19,6 +19,7 @@ import CategoryIcon from '@components/CategoryIcon'
 import ItemCard from '@components/ItemCard'
 import Reveal from '@components/Reveal'
 import Seo from '@components/Seo'
+import { providers } from '@data/providers'
 
 
 const steps = [
@@ -67,9 +68,20 @@ export default function Home() {
   const heroCat = categories.find((c) => c.id === heroItem?.category)
   const campItem = items.find((i) => i.slug === 'camping-tent-4p')
 
+  const orgJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'LankaRent',
+    url: 'https://lankarent.vercel.app',
+    email: 'rootashfaq@gmail.com',
+    telephone: '+94778457655',
+    areaServed: 'LK',
+    description: 'Sri Lanka rental directory connecting customers with verified gear providers.',
+  }
+
   return (
     <div>
-      <Seo title="Rent anything in Sri Lanka" description="Rent cameras, tools, camping gear and event equipment from trusted providers across Sri Lanka. Compare providers and contact them directly." path="/" />
+      <Seo title="Rent anything in Sri Lanka" description="Rent cameras, tools, camping gear and event equipment from trusted providers across Sri Lanka. Compare providers and contact them directly." path="/" jsonLd={orgJsonLd} />
       {/* ---------------- HERO ---------------- */}
       <section ref={heroRef} className="relative overflow-hidden pt-28 md:pt-36">
         <div className="pointer-events-none absolute inset-0 -z-10 hero-glow" />
