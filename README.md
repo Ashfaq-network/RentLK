@@ -35,7 +35,7 @@ Contact and List Gear forms use `mailto:` (no backend/Formspree).
 - Add env vars in Vercel project settings
 
 ## SEO / Launch checklist
-- Update canonical/domain in `index.html`, `src/components/Seo.jsx`, `public/robots.txt`, `public/sitemap.xml`, `public/og-cover.svg` if not using `https://lankarent.lk`.
+- Update canonical/domain in `index.html`, `src/components/Seo.jsx`, `public/robots.txt`, `public/sitemap.xml`, `public/og-cover.svg` if not using `https://lankarent.vercel.app`.
 - Verify provider phone/WhatsApp/hours before launch (public-sourced data).
 - Add real social/contact details in Footer/Contact.
 - Configure Formspree IDs and analytics ID.
