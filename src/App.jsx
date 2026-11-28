@@ -17,6 +17,8 @@ const NotFound = lazy(() => import('@pages/NotFound'))
 const Privacy = lazy(() => import('@pages/Privacy'))
 const Terms = lazy(() => import('@pages/Terms'))
 const Faq = lazy(() => import('@pages/Faq'))
+const ClaimListing = lazy(() => import('@pages/ClaimListing'))
+const RentLanding = lazy(() => import('@pages/RentLanding'))
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -69,6 +71,9 @@ export default function App() {
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/faq" element={<Faq />} />
+              <Route path="/claim-listing" element={<ClaimListing />} />
+              <Route path="/rent/:category" element={<RentLanding />} />
+              <Route path="/rent/:category/:area" element={<RentLanding />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

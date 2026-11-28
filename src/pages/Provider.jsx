@@ -63,6 +63,7 @@ export default function Provider() {
               {provider.website && (
                 <a href={provider.website} target="_blank" rel="noreferrer" onClick={() => track('website')} className="btn btn-outline">Website <ArrowUpRight size={15} /></a>
               )}
+              <Link to={`/claim-listing?provider=${provider.id}&name=${encodeURIComponent(provider.name)}`} className="btn btn-ghost">Claim/update listing</Link>
             </div>
             {revealed && provider.phones.length > 1 && (
               <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
@@ -83,7 +84,7 @@ export default function Provider() {
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-[11px] text-muted">Last verified: {provider.lastVerified || 'recently'}. <a href={`mailto:rootashfaq@gmail.com?subject=${encodeURIComponent(`Incorrect provider: ${provider.name}`)}`} className="underline decoration-line hover:text-ink">Report incorrect info</a></p>
+            <p className="mt-4 text-[11px] text-muted">Last verified: {provider.lastVerified || 'recently'}. <Link to={`/claim-listing?provider=${provider.id}&name=${encodeURIComponent(provider.name)}`} className="underline decoration-line hover:text-ink">Claim/update listing</Link></p>
           </div>
         </div>
 

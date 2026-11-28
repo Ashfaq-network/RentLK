@@ -75,4 +75,47 @@
   <url><loc>https://lankarent.vercel.app/provider/mtandt</loc></url>
   <url><loc>https://lankarent.vercel.app/provider/wedabima</loc></url>
   <url><loc>https://lankarent.vercel.app/provider/asi-rent</loc></url>
+  <url><loc>https://lankarent.vercel.app/claim-listing</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/all</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/all/colombo</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/all/kandy</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/all/galle</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/all/negombo</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/all/kurunegala</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/cameras</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/cameras/colombo</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/cameras/kandy</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/cameras/galle</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/cameras/negombo</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/cameras/kurunegala</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/power-tools</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/power-tools/colombo</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/power-tools/kandy</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/power-tools/galle</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/power-tools/negombo</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/power-tools/kurunegala</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/camping</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/camping/colombo</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/camping/kandy</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/camping/galle</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/camping/negombo</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/camping/kurunegala</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/event-av</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/event-av/colombo</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/event-av/kandy</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/event-av/galle</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/event-av/negombo</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/event-av/kurunegala</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/party</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/party/colombo</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/party/kandy</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/party/galle</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/party/negombo</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/party/kurunegala</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/machinery</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/machinery/colombo</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/machinery/kandy</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/machinery/galle</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/machinery/negombo</loc></url>
+  <url><loc>https://lankarent.vercel.app/rent/machinery/kurunegala</loc></url>
 </urlset>

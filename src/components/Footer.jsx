@@ -66,6 +66,7 @@ export default function Footer() {
               <li><Link to="/contact" className="hover:text-ink">Contact</Link></li>
               <li><Link to="/about" className="hover:text-ink">About</Link></li>
               <li><Link to="/list-gear" className="hover:text-ink">Become a provider</Link></li>
+              <li><Link to="/claim-listing" className="hover:text-ink">Claim/update listing</Link></li>
               <li><Link to="/faq" className="hover:text-ink">FAQ</Link></li>
               <li><Link to="/privacy" className="hover:text-ink">Privacy</Link></li>
               <li><Link to="/terms" className="hover:text-ink">Terms</Link></li>
