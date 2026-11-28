@@ -10,10 +10,10 @@ export default function Footer() {
           <div>
             <Link to="/" className="flex items-center gap-2.5">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-ink text-[17px] font-extrabold text-accent">
-                R
+                L
               </span>
               <span className="font-display text-[19px] font-extrabold tracking-tight">
-                Rent<span className="bg-accent px-1 text-ink">LK</span>
+                Lanka<span className="bg-accent px-1 text-ink">Rent</span>
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
