@@ -21,24 +21,60 @@ const ClaimListing = lazy(() => import('@pages/ClaimListing'))
 const RentLanding = lazy(() => import('@pages/RentLanding'))
 
 function ScrollManager() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
   const lenis = useLenis()
 
   useEffect(() => {
     trackPage(pathname + hash)
-    if (hash) {
-      const el = document.querySelector(hash)
+  }, [pathname, hash])
+
+  useEffect(() => {
+    let cancelled = false
+    let timer
+    let frame
+    let attempts = 0
+
+    const scrollToTop = () => {
+      if (lenis) lenis.scrollTo(0, { immediate: true })
+      else window.scrollTo(0, 0)
+    }
+
+    const scrollToHash = () => {
+      if (cancelled) return
+
+      let id = hash.slice(1)
+      try {
+        id = decodeURIComponent(id)
+      } catch {
+        id = hash.slice(1)
+      }
+
+      const el = id ? document.getElementById(id) : null
       if (el) {
-        setTimeout(() => {
+        frame = requestAnimationFrame(() => {
+          if (cancelled) return
           if (lenis) lenis.scrollTo(el, { offset: -80 })
           else el.scrollIntoView({ behavior: 'smooth' })
-        }, 60)
+        })
         return
       }
+
+      if (hash && attempts++ < 30) {
+        timer = setTimeout(scrollToHash, 100)
+        return
+      }
+
+      scrollToTop()
     }
-    if (lenis) lenis.scrollTo(0, { immediate: true })
-    else window.scrollTo(0, 0)
-  }, [pathname, hash, lenis])
+
+    scrollToHash()
+
+    return () => {
+      cancelled = true
+      if (timer) clearTimeout(timer)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [key, pathname, hash, lenis])
 
   return null
 }

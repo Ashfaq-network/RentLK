@@ -45,13 +45,13 @@ export default function Navbar() {
         <div className="hidden items-center gap-7 md:flex">
           {links.map((l) =>
             l.to.startsWith('/#') ? (
-              <a
+              <Link
                 key={l.to}
-                href={l.to}
+                to={l.to}
                 className="text-[13.5px] font-medium text-muted transition-colors hover:text-ink"
               >
                 {l.label}
-              </a>
+              </Link>
             ) : (
               <NavLink
                 key={l.to}
@@ -97,14 +97,14 @@ export default function Navbar() {
             <div className="container-x flex flex-col py-3">
               {links.map((l) =>
                 l.to.startsWith('/#') ? (
-                  <a
+                  <Link
                     key={l.to}
-                    href={l.to}
+                    to={l.to}
                     onClick={() => setOpen(false)}
                     className="border-b border-line/70 py-3 text-sm text-muted last:border-0 hover:text-ink"
                   >
                     {l.label}
-                  </a>
+                  </Link>
                 ) : (
                   <Link
                     key={l.to}
