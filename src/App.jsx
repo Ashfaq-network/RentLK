@@ -53,8 +53,12 @@ function ScrollManager() {
       if (el) {
         frame = requestAnimationFrame(() => {
           if (cancelled) return
-          if (lenis) lenis.scrollTo(el, { offset: -80 })
-          else el.scrollIntoView({ behavior: 'smooth' })
+          if (lenis) {
+            lenis.resize()
+            lenis.scrollTo(el)
+          } else {
+            el.scrollIntoView({ behavior: 'smooth' })
+          }
         })
         return
       }
