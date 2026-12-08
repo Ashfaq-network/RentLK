@@ -7,7 +7,7 @@ export const categories = [
     name: 'Cameras & Lenses',
     icon: 'Camera',
     blurb: 'Bodies, glass, gimbals and drones for shoots.',
-    accent: '#12343B',
+    accent: '#1A1A18',
   },
   {
     id: 'power-tools',

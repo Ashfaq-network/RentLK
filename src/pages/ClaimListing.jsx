@@ -64,7 +64,7 @@ export default function ClaimListing() {
                 ['Remove listing', 'Request removal if the business is closed or listed incorrectly.'],
               ].map(([t, d], i) => (
                 <div key={t} className="flex items-start gap-4 border border-ink/10 bg-surface p-5 shadow-card">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-sm bg-accent-soft text-[13px] font-bold text-ink">0{i + 1}</span>
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-none bg-accent-soft text-[13px] font-bold text-ink">0{i + 1}</span>
                   <div>
                     <h3 className="font-display text-[15px] font-bold text-ink">{t}</h3>
                     <p className="mt-1 text-[13px] leading-relaxed text-muted">{d}</p>
@@ -78,7 +78,7 @@ export default function ClaimListing() {
             <AnimatePresence mode="wait">
               {sent ? (
                 <motion.div key="done" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex min-h-[420px] flex-col items-center justify-center text-center">
-                  <span className="grid h-16 w-16 place-items-center rounded-full bg-ink text-canvas shadow-card"><Check size={28} strokeWidth={2.6} /></span>
+                  <span className="grid h-16 w-16 place-items-center rounded-none bg-ink text-canvas shadow-card"><Check size={28} strokeWidth={2.6} /></span>
                   <h3 className="display mt-5 text-3xl text-ink">Request ready</h3>
                   <p className="mt-2 max-w-sm text-sm text-muted">Your email app should open with the request details. Send it and we’ll review the listing.</p>
                   <button onClick={() => setSent(false)} className="btn btn-brand mt-6">Edit request</button>

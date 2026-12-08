@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <div className="container-x flex min-h-[70vh] flex-col items-center justify-center pt-24 text-center">
       <Seo title="Page not found" noindex />
-      <span className="grid h-16 w-16 place-items-center rounded-sm bg-accent-soft text-accent">
+      <span className="grid h-16 w-16 place-items-center rounded-none bg-accent-soft text-accent">
         <Compass size={30} />
       </span>
       <h1 className="display mt-6 text-6xl text-ink">404</h1>

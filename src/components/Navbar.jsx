@@ -28,20 +28,20 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || open
-          ? 'border-b border-line/80 bg-canvas/92 backdrop-blur-md'
+          ? 'border-b border-line/80 bg-canvas/96 backdrop-blur-sm'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
       <nav className="container-x flex h-16 items-center justify-between gap-3 md:h-[72px]">
         <Link to="/" className="group flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-sm border border-ink/15 bg-ink text-[18px] font-black text-canvas shadow-card transition-transform duration-200 group-hover:-rotate-3" style={{fontFamily:'var(--font-display)'}}>
+          <span className="grid h-10 w-10 place-items-center border-[1.5px] border-ink bg-accent text-[18px] font-bold text-white shadow-[3px_3px_0_rgba(26,26,24,1)] transition-transform duration-150 group-hover:-translate-y-0.5" style={{fontFamily:'var(--font-display)'}}>
             L
           </span>
           <div className="leading-none">
-            <span className="block font-display text-[22px] font-bold tracking-tight text-ink">
-              Lanka<span className="text-accent">Rent</span>
+            <span className="block font-display text-[22px] font-bold tracking-[-0.04em] text-ink">
+              LANKA<span className="text-accent">RENT</span>
             </span>
-            <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.22em] text-muted">Rent • Use • Return</span>
+            <span className="mt-1 block font-mono text-[9px] font-medium uppercase tracking-[0.18em] text-muted">Gear rental directory / LK</span>
           </div>
         </Link>
 
@@ -81,7 +81,7 @@ export default function Navbar() {
           <button
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
-            className="grid h-9 w-9 place-items-center rounded-lg border border-line-strong bg-surface text-ink md:hidden"
+            className="grid h-9 w-9 place-items-center rounded-none border border-line-strong bg-surface text-ink md:hidden"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -95,7 +95,7 @@ export default function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="overflow-hidden border-t border-line bg-canvas/98 md:hidden"
+            className="overflow-hidden border-t border-ink/15 bg-canvas md:hidden"
           >
             <div className="container-x flex flex-col py-3">
               {links.map((l) =>

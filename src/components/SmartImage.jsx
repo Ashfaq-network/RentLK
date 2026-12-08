@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ImageOff } from 'lucide-react'
 
-export default function SmartImage({ src, alt, className = '', imgClassName = '', accent = '#12343B' }) {
+export default function SmartImage({ src, alt, className = '', imgClassName = '', accent = '#1A1A18' }) {
   const [failed, setFailed] = useState(false)
 
   return (

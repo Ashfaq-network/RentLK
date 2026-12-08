@@ -24,7 +24,7 @@ export default function RentLanding() {
   const safeCategory = categoryId === 'all' || categories.some((c) => c.id === categoryId) ? categoryId : null
   const safeArea = !area || areas.map(norm).includes(norm(area)) ? area : null
   if (!safeCategory || (area && !safeArea)) {
-    return <div className="container-x pt-32"><h1 className="display text-4xl text-ink">Page not found</h1><Link to="/browse" className="btn btn-brand mt-6">Browse gear</Link></div>
+    return <div className="container-x pt-32"><h1 className="display text-4xl sm:text-5xl text-ink">Page not found</h1><Link to="/browse" className="btn btn-brand mt-6">Browse gear</Link></div>
   }
 
   const { category, list, providerCount, minPrice } = getLandingData(safeCategory, safeArea)
@@ -48,9 +48,9 @@ export default function RentLanding() {
         <h1 className="display mt-3 text-4xl text-ink sm:text-5xl">{title}</h1>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">{desc} {minPrice ? `Prices start from ${formatLKR(minPrice)} / day.` : ''}</p>
         <div className="mt-6 flex flex-wrap gap-3 text-sm">
-          <div className="rounded-full border border-line bg-surface px-4 py-2 text-muted"><span className="font-semibold text-ink">{list.length}</span> items</div>
-          <div className="rounded-full border border-line bg-surface px-4 py-2 text-muted"><span className="font-semibold text-ink">{providerCount}</span> providers</div>
-          <div className="rounded-full border border-line bg-surface px-4 py-2 text-muted flex items-center gap-1.5"><MapPin size={14} /> {areaLabel}</div>
+          <div className="rounded-none border border-line bg-surface px-4 py-2 text-muted"><span className="font-semibold text-ink">{list.length}</span> items</div>
+          <div className="rounded-none border border-line bg-surface px-4 py-2 text-muted"><span className="font-semibold text-ink">{providerCount}</span> providers</div>
+          <div className="rounded-none border border-line bg-surface px-4 py-2 text-muted flex items-center gap-1.5"><MapPin size={14} /> {areaLabel}</div>
         </div>
 
         <div className="mt-10 flex flex-wrap gap-2">

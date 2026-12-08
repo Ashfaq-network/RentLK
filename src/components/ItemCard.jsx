@@ -26,14 +26,14 @@ export default function ItemCard({ item, index = 0 }) {
     >
       <Link
         to={`/item/${item.slug}`}
-        className="group block overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-lift"
+        className="group block overflow-hidden rounded-none border border-line bg-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-lift"
       >
         <div className="relative border-b border-line bg-canvas px-5 py-5">
           <div className="flex items-start justify-between gap-4">
-            <span className="grid h-12 w-12 place-items-center rounded-xl border border-line bg-surface text-ink shadow-sm">
+            <span className="grid h-12 w-12 place-items-center rounded-none border border-line bg-surface text-ink shadow-sm">
               <CategoryIcon name={category?.icon} size={22} />
             </span>
-            <div className="flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink">
+            <div className="flex items-center gap-1 rounded-none border border-line bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink">
               <Star size={12} className="fill-amber text-amber" />
               {rating.toFixed(1)}
             </div>
@@ -46,14 +46,14 @@ export default function ItemCard({ item, index = 0 }) {
                 <span className="ml-1 text-[11px] font-medium text-muted">/ day</span>
               </div>
             </div>
-            <span className="rounded-sm bg-accent px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[#fffaf6]">
+            <span className="bg-ink px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-canvas">
               {providers.length} providers
             </span>
           </div>
         </div>
 
         <div className="p-4">
-          <span className="inline-flex items-center rounded-full border border-line bg-canvas px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-muted">
+          <span className="inline-flex items-center rounded-none border border-line bg-canvas px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-muted">
             {category?.name}
           </span>
           <div className="mt-2 flex items-start justify-between gap-3">

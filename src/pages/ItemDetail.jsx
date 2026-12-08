@@ -41,7 +41,7 @@ function ProviderRow({ provider, item, index, forceReveal }) {
           <div className="flex flex-wrap items-center gap-2">
             <Link to={`/provider/${provider.id}`} className="font-display text-[15px] font-bold text-ink hover:underline decoration-accent decoration-2 underline-offset-2">{provider.name}</Link>
             {provider.verified && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-green/10 px-2 py-0.5 text-[10px] font-semibold text-green">
+              <span className="inline-flex items-center gap-1 rounded-none bg-green/10 px-2 py-0.5 text-[10px] font-semibold text-green">
                 <BadgeCheck size={11} /> Verified
               </span>
             )}
@@ -93,7 +93,7 @@ function ProviderRow({ provider, item, index, forceReveal }) {
               key={p}
               href={`tel:${p.replace(/\s/g, '')}`}
               onClick={() => track('call_alt')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs text-ink hover:border-ink/50 hover:text-ink"
+              className="inline-flex items-center gap-1.5 rounded-none border border-line px-3 py-1 text-xs text-ink hover:border-ink/50 hover:text-ink"
             >
               <Phone size={11} /> {p}
             </a>
@@ -136,7 +136,7 @@ export default function ItemDetail() {
   if (!item) {
     return (
       <div className="container-x flex min-h-[60vh] flex-col items-center justify-center pt-24 text-center">
-        <h1 className="display text-4xl text-ink">Item not found</h1>
+        <h1 className="display text-4xl sm:text-5xl text-ink">Item not found</h1>
         <p className="mt-2 text-sm text-muted">It may have been removed or renamed.</p>
         <Link to="/browse" className="btn btn-brand mt-6">Back to browse</Link>
       </div>
@@ -193,7 +193,7 @@ export default function ItemDetail() {
                 <span className="grid h-20 w-20 place-items-center border border-ink/10 bg-surface text-ink shadow-card">
                   <CategoryIcon name={category?.icon} size={40} />
                 </span>
-                <span className="mt-5 inline-flex rounded-full bg-accent px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink">
+                <span className="mt-5 inline-flex rounded-none bg-accent px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink">
                   {category?.name}
                 </span>
                 <p className="mt-4 max-w-sm text-sm text-muted">{item.tagline}</p>
@@ -204,13 +204,13 @@ export default function ItemDetail() {
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   to={`/browse?category=${item.category}`}
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold"
+                  className="inline-flex items-center gap-1.5 rounded-none px-3 py-1 text-[11px] font-semibold"
                   style={{ background: `${category?.accent}16`, color: category?.accent }}
                 >
                   <CategoryIcon name={category?.icon} size={12} />
                   {category?.name}
                 </Link>
-                <span className="inline-flex items-center gap-1 rounded-full bg-green/10 px-3 py-1 text-[11px] font-semibold text-green">
+                <span className="inline-flex items-center gap-1 rounded-none bg-green/10 px-3 py-1 text-[11px] font-semibold text-green">
                   <BadgeCheck size={12} /> {providers.length} providers available
                 </span>
               </div>
@@ -228,7 +228,7 @@ export default function ItemDetail() {
                 <div className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                   {item.specs.map((s) => (
                     <div key={s} className="flex items-center gap-2.5 text-sm text-ink-soft">
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-sm bg-accent-soft text-accent">
+                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-none bg-accent-soft text-accent">
                         <Check size={12} strokeWidth={3} />
                       </span>
                       {s}
@@ -246,7 +246,7 @@ export default function ItemDetail() {
               </span>
               <div className="mt-1 flex items-baseline gap-1.5">
                 <span className="text-sm font-semibold text-muted">LKR</span>
-                <span className="display text-4xl text-ink">{item.price.toLocaleString('en-LK')}</span>
+                <span className="display text-4xl sm:text-5xl text-ink">{item.price.toLocaleString('en-LK')}</span>
                 <span className="text-sm text-muted">/ day</span>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-muted">

@@ -4,7 +4,7 @@ import Reveal from '@components/Reveal'
 import Seo from '@components/Seo'
 
 const values = [
-  { icon: Users, color: '#12343B', title: 'Access over ownership', text: 'Most gear gets used a handful of times. Renting makes it affordable and sustainable.' },
+  { icon: Users, color: '#1A1A18', title: 'Access over ownership', text: 'Most gear gets used a handful of times. Renting makes it affordable and sustainable.' },
   { icon: BadgeCheck, color: '#00a32a', title: 'Local and direct', text: 'We connect you straight to real businesses — no middlemen, no hidden markups.' },
   { icon: MapPin, color: '#dba617', title: 'Built for Sri Lanka', text: 'From Colombo studios to Galle beaches and Kandy events, gear is closer than you think.' },
 ]
@@ -31,12 +31,12 @@ export default function About() {
             <Reveal key={v.title} delay={i * 0.05}>
               <div className="h-full border border-ink/10 bg-surface p-6 shadow-card">
                 <span
-                  className="grid h-12 w-12 place-items-center rounded-sm"
+                  className="grid h-12 w-12 place-items-center rounded-none"
                   style={{ background: `${v.color}14`, color: v.color }}
                 >
                   <v.icon size={22} />
                 </span>
-                <h3 className="mt-5 font-display text-lg font-bold text-ink">{v.title}</h3>
+                <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.02em] text-ink">{v.title}</h3>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{v.text}</p>
               </div>
             </Reveal>
@@ -64,8 +64,8 @@ export default function About() {
               ['Islandwide', 'Colombo, Kandy, Galle, Jaffna and beyond.'],
               ['Verified where possible', 'We highlight providers with confirmed details.'],
             ].map(([t, d], i) => (
-              <div key={t} className="flex items-start gap-3 rounded-sm border border-line bg-canvas p-4">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-sm bg-accent-soft text-[11px] font-bold text-ink">
+              <div key={t} className="flex items-start gap-3 rounded-none border border-line bg-canvas p-4">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-none bg-accent-soft text-[11px] font-bold text-ink">
                   {i + 1}
                 </span>
                 <div>

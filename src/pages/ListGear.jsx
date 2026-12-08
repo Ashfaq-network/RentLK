@@ -50,7 +50,7 @@ export default function ListGear() {
             <div className="mt-9 space-y-3">
               {benefits.map(([t, d], i) => (
                 <div key={t} className="flex items-start gap-4 border border-ink/10 bg-surface p-5 shadow-card">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-sm bg-accent-soft text-[13px] font-bold text-ink">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-none bg-accent-soft text-[13px] font-bold text-ink">
                     0{i + 1}
                   </span>
                   <div>
@@ -61,7 +61,7 @@ export default function ListGear() {
               ))}
             </div>
 
-            <div className="mt-4 flex items-start gap-3 rounded-sm border border-amber/30 bg-amber/10 p-5">
+            <div className="mt-4 flex items-start gap-3 rounded-none border border-amber/30 bg-amber/10 p-5">
               <Sparkles size={18} className="mt-0.5 shrink-0 text-amber" />
               <p className="text-sm leading-relaxed text-ink-soft">
                 <span className="font-semibold text-ink">Launch offer:</span> early providers get a
@@ -79,7 +79,7 @@ export default function ListGear() {
                   animate={{ opacity: 1, y: 0 }}
                   className="flex min-h-[440px] flex-col items-center justify-center text-center"
                 >
-                  <span className="grid h-16 w-16 place-items-center rounded-full bg-ink text-canvas shadow-card">
+                  <span className="grid h-16 w-16 place-items-center rounded-none bg-ink text-canvas shadow-card">
                     <Check size={28} strokeWidth={2.6} />
                   </span>
                   <h3 className="display mt-5 text-3xl text-ink">You're on the list</h3>
@@ -104,7 +104,7 @@ export default function ListGear() {
                 >
                   <div className="flex items-center justify-between">
                     <h2 className="display text-2xl text-ink">Provider details</h2>
-                    <span className="rounded-sm bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-ink">
+                    <span className="rounded-none bg-accent-soft px-2.5 py-1 text-[11px] font-semibold text-ink">
                       Free
                     </span>
                   </div>

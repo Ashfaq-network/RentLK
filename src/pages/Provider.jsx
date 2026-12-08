@@ -17,7 +17,7 @@ export default function Provider() {
     return (
       <div className="container-x flex min-h-[60vh] flex-col items-center justify-center pt-24 text-center">
         <Seo title="Provider not found" noindex />
-        <h1 className="display text-4xl text-ink">Provider not found</h1>
+        <h1 className="display text-4xl sm:text-5xl text-ink">Provider not found</h1>
         <Link to="/browse" className="btn btn-brand mt-6">Browse gear</Link>
       </div>
     )
@@ -39,7 +39,7 @@ export default function Provider() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="eyebrow">Provider profile</span>
               {provider.verified && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-green/10 px-2 py-0.5 text-[10px] font-semibold text-green">
+                <span className="inline-flex items-center gap-1 rounded-none bg-green/10 px-2 py-0.5 text-[10px] font-semibold text-green">
                   <BadgeCheck size={11} /> Verified
                 </span>
               )}
@@ -68,7 +68,7 @@ export default function Provider() {
             {revealed && provider.phones.length > 1 && (
               <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
                 {provider.phones.slice(1).map((p) => (
-                  <a key={p} href={`tel:${p.replace(/\s/g, '')}`} onClick={() => track('call_alt')} className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs text-ink hover:border-ink"><Phone size={11} /> {p}</a>
+                  <a key={p} href={`tel:${p.replace(/\s/g, '')}`} onClick={() => track('call_alt')} className="inline-flex items-center gap-1.5 rounded-none border border-line px-3 py-1 text-xs text-ink hover:border-ink"><Phone size={11} /> {p}</a>
                 ))}
               </div>
             )}
@@ -78,7 +78,7 @@ export default function Provider() {
             <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink">Before you rent</h2>
             <div className="mt-4 space-y-3 text-sm text-ink-soft">
               {['Confirm availability, total price, deposit and delivery/pickup.', 'Inspect equipment condition before paying.', 'Provider details are from public listings; verify directly.'].map((t) => (
-                <div key={t} className="flex gap-3 rounded-sm bg-surface/70 p-3">
+                <div key={t} className="flex gap-3 rounded-none bg-surface/70 p-3">
                   <Info size={15} className="mt-0.5 shrink-0 text-ink" />
                   <span>{t}</span>
                 </div>

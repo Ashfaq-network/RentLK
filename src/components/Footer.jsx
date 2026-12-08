@@ -4,17 +4,17 @@ import { categories } from '@data/catalog'
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-ink/15 bg-surface-alt/70 pb-20 lg:pb-0">
+    <footer className="mt-24 border-t-2 border-ink bg-surface-alt pb-20 lg:pb-0">
       <div className="container-x py-16">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
             <Link to="/" className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-sm bg-ink text-[18px] font-black text-canvas" style={{fontFamily:'var(--font-display)'}}>
+              <span className="grid h-10 w-10 place-items-center border-[1.5px] border-ink bg-accent text-[18px] font-bold text-white" style={{fontFamily:'var(--font-display)'}}>
                 L
               </span>
               <div className="leading-none">
-                <span className="block font-display text-[22px] font-bold tracking-tight text-ink">Lanka<span className="text-accent">Rent</span></span>
-                <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.22em] text-muted">Rent • Use • Return</span>
+                <span className="block font-display text-[22px] font-bold tracking-[-0.04em] text-ink">LANKA<span className="text-accent">RENT</span></span>
+                <span className="mt-1 block font-mono text-[9px] font-medium uppercase tracking-[0.18em] text-muted">Gear rental directory / LK</span>
               </div>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
@@ -30,7 +30,7 @@ export default function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="grid h-9 w-9 place-items-center rounded-sm border border-ink/20 text-muted transition-colors hover:border-ink hover:bg-ink hover:text-canvas"
+                  className="grid h-9 w-9 place-items-center border border-ink/25 text-muted transition-colors hover:border-ink hover:bg-ink hover:text-canvas"
                 >
                   <Icon size={15} />
                 </a>

@@ -107,7 +107,7 @@ export default function Browse() {
             </p>
           </div>
           <div className="flex items-center gap-2 md:flex-col md:items-end">
-            <span className="display text-4xl text-ink">{filtered.length}</span>
+            <span className="display text-4xl sm:text-5xl text-ink">{filtered.length}</span>
             <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
               items found
             </span>
@@ -115,7 +115,7 @@ export default function Browse() {
         </div>
 
         <div className="mt-8 flex flex-col gap-3 lg:flex-row">
-          <div className="flex flex-1 items-center gap-2.5 rounded-sm border border-line-strong bg-surface px-4 shadow-sm focus-within:border-ink focus-within:ring-4 focus-within:ring-accent/35">
+          <div className="flex flex-1 items-center gap-2.5 rounded-none border border-line-strong bg-surface px-4 shadow-sm focus-within:border-ink focus-within:ring-4 focus-within:ring-accent/35">
             <Search size={17} className="shrink-0 text-muted" />
             <input
               value={query}
@@ -137,21 +137,21 @@ export default function Browse() {
             )}
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:w-auto">
-            <label className="flex items-center gap-2 rounded-sm border border-line-strong bg-surface px-4 shadow-sm">
+            <label className="flex items-center gap-2 rounded-none border border-line-strong bg-surface px-4 shadow-sm">
               <SlidersHorizontal size={14} className="text-muted" />
               <select value={area} onChange={(e) => setArea(e.target.value)} className="w-full cursor-pointer bg-transparent py-3 text-sm font-medium text-ink outline-none">
                 <option value="all">All areas</option>
                 {areas.filter((a) => a !== 'all').map((a) => <option key={a} value={a}>{a}</option>)}
               </select>
             </label>
-            <label className="flex items-center gap-2 rounded-sm border border-line-strong bg-surface px-4 shadow-sm">
+            <label className="flex items-center gap-2 rounded-none border border-line-strong bg-surface px-4 shadow-sm">
               <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">Max</span>
               <select value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} className="w-full cursor-pointer bg-transparent py-3 text-sm font-medium text-ink outline-none">
                 <option value="all">Any price</option>
                 {[1000,2500,5000,10000,25000].map((p) => <option key={p} value={p}>LKR {p.toLocaleString('en-LK')}</option>)}
               </select>
             </label>
-            <label className="col-span-2 flex items-center gap-2 rounded-sm border border-line-strong bg-surface px-4 shadow-sm sm:col-span-1">
+            <label className="col-span-2 flex items-center gap-2 rounded-none border border-line-strong bg-surface px-4 shadow-sm sm:col-span-1">
               <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">Sort</span>
               <select value={sort} onChange={(e) => setSort(e.target.value)} className="w-full cursor-pointer bg-transparent py-3 text-sm font-medium text-ink outline-none">
                 {sortOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
@@ -200,7 +200,7 @@ export default function Browse() {
           </div>
         ) : (
           <div className="my-16 flex flex-col items-center border border-ink/10 bg-surface p-12 text-center shadow-card">
-            <span className="grid h-14 w-14 place-items-center rounded-sm bg-accent-soft text-accent">
+            <span className="grid h-14 w-14 place-items-center rounded-none bg-accent-soft text-accent">
               <PackageSearch size={24} />
             </span>
             <h3 className="display mt-5 text-2xl text-ink">No matches yet</h3>
@@ -213,7 +213,7 @@ export default function Browse() {
 
         <div className="mb-6 flex flex-col items-center justify-between gap-4 border border-ink/10 bg-surface-alt p-6 sm:flex-row">
           <div>
-            <h3 className="font-display text-lg font-bold text-ink">Can't find what you need?</h3>
+            <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-ink">Can't find what you need?</h3>
             <p className="mt-1 text-sm text-muted">Tell us and we'll help you track down a provider.</p>
           </div>
           <Link to="/contact" className="btn btn-brand shrink-0">

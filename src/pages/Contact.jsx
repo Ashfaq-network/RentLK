@@ -55,7 +55,7 @@ export default function Contact() {
                 { icon: MapPin, label: 'Based in', value: 'Colombo, Sri Lanka' },
               ].map((c) => (
                 <div key={c.label} className="flex items-center gap-4 border border-ink/10 bg-surface p-4 shadow-card">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-sm bg-accent-soft text-accent">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-none bg-accent-soft text-accent">
                     <c.icon size={18} />
                   </span>
                   <div>
@@ -74,7 +74,7 @@ export default function Contact() {
               <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink">Frequently asked</h2>
               <div className="mt-3 space-y-2">
                 {faqs.map((f) => (
-                  <details key={f.q} className="group rounded-sm border border-line bg-surface p-4">
+                  <details key={f.q} className="group rounded-none border border-line bg-surface p-4">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-ink">
                       {f.q}
                       <span className="text-lg leading-none text-ink transition-transform group-open:rotate-45">+</span>
@@ -95,7 +95,7 @@ export default function Contact() {
                   animate={{ opacity: 1, y: 0 }}
                   className="flex min-h-[440px] flex-col items-center justify-center text-center"
                 >
-                  <span className="grid h-16 w-16 place-items-center rounded-full bg-ink text-canvas shadow-card">
+                  <span className="grid h-16 w-16 place-items-center rounded-none bg-ink text-canvas shadow-card">
                     <Check size={28} strokeWidth={2.6} />
                   </span>
                   <h3 className="display mt-5 text-3xl text-ink">Message sent</h3>

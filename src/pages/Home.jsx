@@ -1,36 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import gsap from 'gsap'
-import {
-  Search,
-  ArrowRight,
-  ArrowUpRight,
-  ShieldCheck,
-  PhoneCall,
-  BadgeCheck,
-  Sparkles,
-  MapPin,
-  Star,
-  Plus,
-} from 'lucide-react'
+import { Search, ArrowRight, ArrowUpRight, PhoneCall, BadgeCheck, ShieldCheck, MapPin, Plus, Star } from 'lucide-react'
 import { categories, featuredItems, items, formatLKR } from '@data/catalog'
+import { providers } from '@data/providers'
 import CategoryIcon from '@components/CategoryIcon'
 import ItemCard from '@components/ItemCard'
 import Reveal from '@components/Reveal'
 import Seo from '@components/Seo'
-import { providers } from '@data/providers'
 
 const steps = [
-  { icon: Search, title: 'Find what you need', text: 'Search by item or browse a category. Compare providers, prices and ratings in one place.' },
-  { icon: PhoneCall, title: 'Call or WhatsApp', text: 'Reveal the contact numbers for every provider offering that item and message them directly.' },
-  { icon: ShieldCheck, title: 'Agree & rent', text: 'Confirm availability, deposit and pickup or delivery. No middleman, no booking fee.' },
-]
-
-const features = [
-  { icon: BadgeCheck, color: '#12343B', title: 'Verified providers', text: 'We highlight businesses with confirmed details so you can rent with confidence.' },
-  { icon: PhoneCall, color: '#D96C4F', title: 'Direct contact', text: 'Call or WhatsApp providers straight away — no accounts, no waiting, no middlemen.' },
-  { icon: ShieldCheck, color: '#2E6B4F', title: 'No booking fees', text: 'You agree the price and deposit directly with the provider. We never take a cut.' },
+  { num: '01', icon: Search, title: 'Find the gear', text: 'Search by item or open a category. Compare real providers, prices and areas in one place.' },
+  { num: '02', icon: PhoneCall, title: 'Call direct', text: 'Reveal the number and talk to the provider on call or WhatsApp. No account, no middleman.' },
+  { num: '03', icon: ShieldCheck, title: 'Rent & return', text: 'Agree on price, deposit and pickup. Use it for the job. Bring it back when you’re done.' },
 ]
 
 export default function Home() {
@@ -40,9 +22,8 @@ export default function Home() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.hero-copy > *', { opacity: 0, y: 26, duration: 0.8, stagger: 0.08, ease: 'power3.out' })
-      gsap.from('.hero-visual', { opacity: 0, y: 18, duration: 1, delay: 0.2, ease: 'power3.out' })
-      gsap.from('.hero-stat', { opacity: 0, y: 14, duration: 0.6, stagger: 0.06, delay: 0.45, ease: 'power2.out' })
+      gsap.from('.hero-stagger', { opacity: 0, y: 24, duration: 0.7, stagger: 0.07, ease: 'power3.out' })
+      gsap.from('.hero-panel', { opacity: 0, x: 24, duration: 0.8, delay: 0.15, ease: 'power3.out' })
     }, heroRef)
     return () => ctx.revert()
   }, [])
@@ -51,9 +32,6 @@ export default function Home() {
     e.preventDefault()
     navigate(`/browse${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ''}`)
   }
-
-  const heroItem = items.find((i) => i.slug === 'sony-a7-iii')
-  const campItem = items.find((i) => i.slug === 'camping-tent-4p')
 
   const orgJsonLd = {
     '@context': 'https://schema.org',
@@ -70,163 +48,142 @@ export default function Home() {
     <div>
       <Seo title="Rent anything in Sri Lanka" description="Rent cameras, tools, camping gear and event equipment from trusted providers across Sri Lanka. Compare providers and contact them directly." path="/" jsonLd={orgJsonLd} />
 
-      <section ref={heroRef} className="relative overflow-hidden pt-28 md:pt-36">
-        <div className="pointer-events-none absolute inset-0 -z-10 hero-glow" />
-        <div className="pointer-events-none absolute right-[-8%] top-20 -z-10 hidden h-[520px] w-[520px] rounded-full border border-ink/[0.06] lg:block" />
-        <div className="pointer-events-none absolute right-[2%] top-36 -z-10 hidden h-[340px] w-[340px] rounded-full border border-ink/[0.06] lg:block" />
+      <section ref={heroRef} className="border-b border-ink/10 pt-28 md:pt-32">
         <div className="container-x">
-          <div className="grid items-end gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
-            <div className="hero-copy">
-              <span className="eyebrow">Sri Lanka&apos;s rental directory</span>
-              <h1 className="display mt-6 text-[clamp(3.2rem,8vw,6.2rem)] text-ink">
-                Borrow well.
+          <div className="grid gap-0 border-x border-t border-ink/15 bg-surface lg:grid-cols-[1.15fr_0.85fr]">
+            <div className="border-b border-ink/15 p-6 sm:p-8 lg:border-b-0 lg:border-r lg:p-10 xl:p-12">
+              <div className="hero-stagger eyebrow">Rental counter / Sri Lanka</div>
+              <h1 className="hero-stagger display mt-6 max-w-3xl text-[clamp(3.1rem,7.5vw,6rem)] text-ink">
+                RENT THE GEAR.
                 <br />
-                <span className="text-accent italic">Own less.</span>
+                <span className="text-accent">SKIP THE BUY.</span>
               </h1>
-              <p className="mt-6 max-w-lg text-[16px] leading-relaxed text-muted sm:text-[17px]">
-                Cameras, tools, camping kit and event gear — from real rental providers across the island. Find it, call them, get it done.
+              <p className="hero-stagger mt-6 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">
+                Cameras, tools, camping kit and event equipment from real providers across the island. Search it. Call them. Rent it for the day.
               </p>
 
-              <form onSubmit={onSearch} className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
-                <label className="relative flex-1">
-                  <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
-                  <input
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search cameras, drills, tents…"
-                    className="field !h-[52px] !pl-11 !pr-4 !text-[15px]"
-                  />
-                </label>
-                <button type="submit" className="btn btn-brand h-[52px] px-7">
-                  Find gear <ArrowRight size={16} />
-                </button>
+              <form onSubmit={onSearch} className="hero-stagger mt-8 border-[1.5px] border-ink bg-canvas p-2 shadow-[6px_6px_0_rgba(26,26,24,0.06)] sm:p-3">
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <label className="relative flex-1">
+                    <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-mono text-xs text-muted">/</span>
+                    <Search size={17} className="pointer-events-none absolute left-9 top-1/2 -translate-y-1/2 text-muted" />
+                    <input
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder="Search camera, drill, tent, projector..."
+                      className="h-[52px] w-full border border-ink/15 bg-surface pl-14 pr-4 text-sm text-ink outline-none placeholder:text-muted/70 focus:border-accent"
+                    />
+                  </label>
+                  <button type="submit" className="btn btn-brand h-[52px] px-7">
+                    Find gear <ArrowRight size={16} />
+                  </button>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-ink/10 pt-3">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Quick</span>
+                  {['Camera', 'Drill', 'Tent', 'Generator'].map((t) => (
+                    <button key={t} type="button" onClick={() => navigate(`/browse?q=${t}`)} className="border border-ink/15 bg-surface px-2.5 py-1 font-mono text-[11px] text-ink hover:border-ink hover:bg-ink hover:text-canvas">
+                      {t}
+                    </button>
+                  ))}
+                </div>
               </form>
 
-              <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">Popular</span>
-                {['Camera', 'Tent', 'Generator', 'Projector'].map((t) => (
-                  <button key={t} onClick={() => navigate(`/browse?q=${t}`)} className="border-b border-ink/20 pb-0.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent">
-                    {t}
-                  </button>
-                ))}
-              </div>
-
-              <div className="mt-10 flex flex-wrap items-center gap-5 border-t border-ink/10 pt-6">
-                <div className="flex items-center gap-2">
-                  <div className="flex">
-                    {[0, 1, 2, 3, 4].map((i) => <Star key={i} size={13} className="fill-amber text-amber" />)}
-                  </div>
-                  <span className="text-sm text-muted"><span className="font-semibold text-ink">4.8</span> average</span>
-                </div>
-                <span className="hidden h-4 w-px bg-ink/15 sm:block" />
-                <p className="text-sm text-muted"><span className="font-semibold text-ink">{providers.length}+</span> local providers listed</p>
+              <div className="hero-stagger mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-ink/10 pt-5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+                <span className="flex items-center gap-2"><span className="h-2 w-2 bg-green" />No booking fees</span>
+                <span className="flex items-center gap-2"><span className="h-2 w-2 bg-accent" />Direct provider contact</span>
+                <span className="flex items-center gap-2"><span className="h-2 w-2 bg-ink" />{providers.length}+ providers</span>
               </div>
             </div>
 
-            <div className="hero-visual relative mx-auto w-full max-w-[540px]">
-              <div className="relative border border-ink/12 bg-surface p-3 shadow-soft">
-                <div className="absolute -top-3 left-6 z-10 bg-accent px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
-                  The simple way
+            <div className="hero-panel bg-ink p-6 text-canvas sm:p-8 lg:p-10">
+              <div className="flex items-start justify-between gap-4 border-b border-white/12 pb-5">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">How it works</p>
+                  <h2 className="mt-3 font-display text-3xl font-bold leading-[0.95] tracking-[-0.03em] sm:text-4xl">Three moves.<br />That’s it.</h2>
                 </div>
-                <div className="bg-ink p-6 text-canvas sm:p-8">
-                  <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
-                    <div>
-                      <p className="font-display text-2xl font-bold leading-tight text-canvas sm:text-3xl">Rent anything.<br />Own nothing.</p>
-                      <p className="mt-2 text-sm text-canvas/55">No accounts. No booking fees.</p>
-                    </div>
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-sm bg-accent text-white">
-                      <ArrowUpRight size={22} />
-                    </span>
-                  </div>
-
-                  <div className="mt-5 space-y-0">
-                    {[
-                      { icon: Search, label: 'Browse gear', text: 'Find what you need by category or search.' },
-                      { icon: PhoneCall, label: 'Contact provider', text: 'Call or WhatsApp them directly.' },
-                      { icon: BadgeCheck, label: 'Rent & return', text: 'Agree terms, use it, bring it back.' },
-                    ].map((s, i) => (
-                      <div key={s.label} className="flex items-start gap-4 border-b border-white/10 py-4 last:border-0 last:pb-0">
-                        <span className="mt-0.5 font-display text-lg font-bold text-accent/80">0{i + 1}</span>
-                        <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-sm bg-white/8 text-canvas">
-                          <s.icon size={17} />
-                        </span>
-                        <div>
-                          <div className="text-sm font-semibold text-canvas">{s.label}</div>
-                          <div className="mt-0.5 text-[12px] leading-relaxed text-canvas/55">{s.text}</div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="mt-3 grid grid-cols-2 gap-3">
-                  <div className="border border-ink/10 bg-canvas px-4 py-3">
-                    <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">Featured</div>
-                    <div className="mt-1 text-sm font-semibold text-ink">{heroItem?.name}</div>
-                    <div className="mt-0.5 text-xs text-accent">from {formatLKR(heroItem?.price)} / day</div>
-                  </div>
-                  <div className="border border-ink/10 bg-canvas px-4 py-3">
-                    <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">Also popular</div>
-                    <div className="mt-1 text-sm font-semibold text-ink">{campItem?.name}</div>
-                    <div className="mt-0.5 text-xs text-accent">from {formatLKR(campItem?.price)} / day</div>
-                  </div>
+                <div className="grid h-12 w-12 place-items-center border border-white/15 bg-accent text-white">
+                  <ArrowUpRight size={22} />
                 </div>
               </div>
 
-              <div className="absolute -left-3 top-16 hidden items-center gap-3 border border-ink/10 bg-surface px-4 py-3 shadow-card sm:-left-8 sm:flex">
-                <span className="grid h-9 w-9 place-items-center rounded-sm bg-green/10 text-green"><BadgeCheck size={17} /></span>
-                <div>
-                  <div className="text-xs font-bold text-ink">Verified providers</div>
-                  <div className="text-[10px] text-muted">Details checked publicly</div>
+              <div className="mt-2">
+                {steps.map((s) => (
+                  <div key={s.num} className="grid grid-cols-[auto_1fr] gap-4 border-b border-white/10 py-5 last:border-0 last:pb-0">
+                    <div className="flex items-start gap-3">
+                      <span className="font-mono text-xs text-accent">{s.num}</span>
+                      <span className="grid h-10 w-10 place-items-center border border-white/12 bg-white/5 text-canvas"><s.icon size={18} /></span>
+                    </div>
+                    <div>
+                      <div className="text-base font-semibold text-canvas">{s.title}</div>
+                      <p className="mt-1 text-[13px] leading-relaxed text-canvas/62">{s.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 grid grid-cols-2 gap-px bg-white/10">
+                <div className="bg-[#232321] p-4">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-canvas/45">Average rating</div>
+                  <div className="mt-2 flex items-center gap-2">
+                    <span className="font-display text-2xl font-bold text-canvas">4.8</span>
+                    <Star size={14} className="fill-amber text-amber" />
+                  </div>
+                </div>
+                <div className="bg-[#232321] p-4">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-canvas/45">Coverage</div>
+                  <div className="mt-2 font-display text-2xl font-bold text-canvas">Islandwide</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="mt-16 grid grid-cols-2 border border-ink/10 bg-ink/10 gap-px sm:grid-cols-4">
+          <div className="grid grid-cols-2 border-x border-b border-ink/15 bg-ink/10 gap-px md:grid-cols-4">
             {[
-              [String(providers.length) + '+', 'Providers'],
-              ['6', 'Categories'],
-              ['25+', 'Item types'],
-              ['Islandwide', 'Coverage'],
-            ].map(([v, l]) => (
-              <div key={l} className="hero-stat bg-canvas px-5 py-6 sm:px-6">
-                <div className="display text-3xl text-ink sm:text-4xl">{v}</div>
-                <div className="mt-2 text-[10px] font-bold uppercase tracking-[0.16em] text-muted">{l}</div>
+              { v: `${providers.length}+`, l: 'Providers listed' },
+              { v: `${categories.length}`, l: 'Categories' },
+              { v: `${items.length}+`, l: 'Item types' },
+              { v: '0%', l: 'Booking fee' },
+            ].map((s) => (
+              <div key={s.l} className="bg-canvas px-5 py-5 sm:px-6">
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">{s.l}</div>
+                <div className="mt-2 font-display text-3xl font-bold tracking-[-0.04em] text-ink sm:text-4xl">{s.v}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="categories" className="scroll-mt-24 py-20 sm:py-24">
+      <section id="categories" className="scroll-mt-24 py-16 sm:py-20">
         <div className="container-x">
-          <div className="flex flex-col justify-between gap-5 border-b border-ink/10 pb-8 md:flex-row md:items-end">
+          <div className="flex flex-col gap-5 border-b border-ink/15 pb-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <span className="eyebrow">Browse by category</span>
-              <h2 className="display mt-4 max-w-2xl text-3xl text-ink sm:text-5xl">What do you need to get done?</h2>
+              <span className="eyebrow">Catalog</span>
+              <h2 className="display mt-4 text-4xl text-ink sm:text-6xl">PICK A CATEGORY.</h2>
             </div>
-            <Link to="/browse" className="btn btn-outline w-fit">View all gear <ArrowUpRight size={16} /></Link>
+            <Link to="/browse" className="btn btn-outline w-fit">All items <ArrowUpRight size={16} /></Link>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-0 divide-y divide-ink/10 border-b border-ink/10">
             {categories.map((c, i) => {
               const count = items.filter((it) => it.category === c.id).length
               return (
-                <Reveal key={c.id} delay={i * 0.04}>
-                  <Link to={`/browse?category=${c.id}`} className="group flex h-full flex-col border border-ink/10 bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink/25 hover:shadow-card">
-                    <div className="flex items-start justify-between gap-4">
-                      <span className="grid h-12 w-12 place-items-center rounded-sm" style={{ background: `${c.accent}14`, color: c.accent }}>
-                        <CategoryIcon name={c.icon} size={22} />
+                <Reveal key={c.id} delay={i * 0.03}>
+                  <Link to={`/browse?category=${c.id}`} className="group grid items-center gap-4 py-5 transition-colors hover:bg-surface sm:grid-cols-[72px_1fr_auto] sm:py-6">
+                    <div className="flex items-center gap-4 sm:block">
+                      <span className="font-mono text-xs text-muted">0{i + 1}</span>
+                      <span className="mt-0 grid h-11 w-11 place-items-center border border-ink/12 bg-surface-alt text-ink group-hover:border-accent group-hover:text-accent sm:mt-3">
+                        <CategoryIcon name={c.icon} size={20} />
                       </span>
-                      <span className="font-display text-3xl font-bold text-ink/10 transition-colors group-hover:text-accent/30">0{i + 1}</span>
                     </div>
-                    <h3 className="mt-8 font-display text-2xl font-bold text-ink">{c.name}</h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-muted">{c.blurb}</p>
-                    <div className="mt-6 flex items-center justify-between border-t border-ink/8 pt-4">
-                      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">{count} items</span>
-                      <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.08em] text-accent">
-                        Browse <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-                      </span>
+                    <div>
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <h3 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-3xl">{c.name}</h3>
+                        <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">{count} items</span>
+                      </div>
+                      <p className="mt-1 max-w-2xl text-sm text-muted">{c.blurb}</p>
+                    </div>
+                    <div className="hidden items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-ink sm:inline-flex">
+                      Browse <ArrowRight size={15} className="text-accent transition-transform group-hover:translate-x-1" />
                     </div>
                   </Link>
                 </Reveal>
@@ -236,15 +193,15 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-y border-ink/10 bg-surface-alt/40 py-20 sm:py-24">
+      <section className="border-y border-ink/10 bg-surface-alt/50 py-16 sm:py-20">
         <div className="container-x">
-          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
-              <span className="eyebrow">Popular right now</span>
-              <h2 className="display mt-4 text-3xl text-ink sm:text-5xl">Most-rented gear</h2>
+              <span className="eyebrow">In demand</span>
+              <h2 className="display mt-4 text-4xl text-ink sm:text-6xl">POPULAR GEAR.</h2>
             </div>
-            <Link to="/browse" className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.08em] text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
-              Browse everything <ArrowRight size={15} />
+            <Link to="/browse" className="inline-flex items-center gap-2 font-mono text-[12px] font-medium uppercase tracking-[0.1em] text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
+              View full catalog <ArrowRight size={14} />
             </Link>
           </div>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -255,28 +212,35 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-24">
+      <section id="how" className="scroll-mt-24 py-16 sm:py-20">
         <div className="container-x">
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
-              <span className="eyebrow">Why LankaRent</span>
-              <h2 className="display mt-4 text-3xl text-ink sm:text-5xl">Built for trust,<br />not transactions.</h2>
-              <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted">
-                We connect you straight to real rental businesses — so you get honest prices and speak to a human, not a booking form.
+              <span className="eyebrow">Why it works</span>
+              <h2 className="display mt-4 text-4xl text-ink sm:text-6xl">A DIRECTORY,<br />NOT A MIDDLEMAN.</h2>
+              <p className="mt-6 max-w-md text-[15px] leading-relaxed text-muted">
+                LankaRent puts real rental providers in front of people who need gear. You compare, you call, you agree on the terms. Simple.
               </p>
-              <div className="mt-8 border-l-2 border-accent pl-5">
-                <p className="font-display text-xl italic leading-relaxed text-ink/80">“The right gear, for the right day, without owning it forever.”</p>
+              <div className="mt-8 border border-ink/15 bg-ink p-6 text-canvas">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">The point</p>
+                <p className="mt-3 font-display text-2xl font-bold leading-tight tracking-[-0.02em]">Use what you need.<br />Return when done.</p>
               </div>
             </div>
-            <div className="grid gap-4">
-              {features.map((f, i) => (
+
+            <div className="grid gap-0 border border-ink/15 bg-surface">
+              {[
+                { icon: BadgeCheck, title: 'Publicly checked providers', text: 'Listings are compiled from public business sources and marked with a checked date where available.', tag: 'TRUST' },
+                { icon: PhoneCall, title: 'Direct line to the provider', text: 'No booking wall. Call or WhatsApp the person who actually has the gear.', tag: 'DIRECT' },
+                { icon: ShieldCheck, title: 'No platform cut', text: 'You agree price and deposit directly. LankaRent doesn’t take a commission from your rental.', tag: '0% FEE' },
+              ].map((f, i) => (
                 <Reveal key={f.title} delay={i * 0.05}>
-                  <div className="flex gap-5 border border-ink/10 bg-surface p-6">
-                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-sm" style={{ background: `${f.color}12`, color: f.color }}>
-                      <f.icon size={22} />
-                    </span>
-                    <div>
-                      <h3 className="font-display text-xl font-bold text-ink">{f.title}</h3>
+                  <div className="flex gap-5 border-b border-ink/10 p-6 last:border-b-0 sm:p-7">
+                    <span className="grid h-12 w-12 shrink-0 place-items-center border border-ink/12 bg-accent-soft text-accent"><f.icon size={22} /></span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-ink">{f.title}</h3>
+                        <span className="border border-ink/15 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">{f.tag}</span>
+                      </div>
                       <p className="mt-2 text-[14px] leading-relaxed text-muted">{f.text}</p>
                     </div>
                   </div>
@@ -287,88 +251,50 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="how" className="scroll-mt-24 border-t border-ink/10 bg-ink py-20 text-canvas sm:py-24">
+      <section className="border-y border-ink/10 bg-surface-alt/40 py-16 sm:py-20">
         <div className="container-x">
-          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div className="flex flex-col gap-6 border border-ink/15 bg-surface p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <span className="eyebrow !text-accent before:!bg-accent">How it works</span>
-              <h2 className="display mt-4 text-3xl text-canvas sm:text-5xl">Three steps. Zero hassle.</h2>
+              <span className="eyebrow">Locations</span>
+              <h2 className="display mt-4 text-3xl text-ink sm:text-5xl">WHERE ARE YOU RENTING?</h2>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">Jump into local rental pages by area.</p>
             </div>
-            <p className="max-w-sm text-sm leading-relaxed text-canvas/60">
-              LankaRent is a directory that connects you straight to rental providers. No accounts, no booking fees, no waiting.
-            </p>
-          </div>
-
-          <div className="mt-12 grid gap-px bg-white/6 md:grid-cols-3">
-            {steps.map((s, i) => (
-              <Reveal key={s.title} delay={i * 0.06}>
-                <div className="h-full bg-ink p-7 sm:p-8">
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="grid h-12 w-12 place-items-center rounded-sm bg-accent text-white"><s.icon size={22} /></span>
-                    <span className="font-display text-5xl font-bold text-white/8">0{i + 1}</span>
-                  </div>
-                  <h3 className="mt-8 font-display text-2xl font-bold text-canvas">{s.title}</h3>
-                  <p className="mt-3 text-[14px] leading-relaxed text-canvas/60">{s.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link to="/browse" className="btn btn-brand">Start browsing <ArrowRight size={16} /></Link>
-            <Link to="/list-gear" className="btn border border-white/25 text-canvas hover:bg-white/8">
-              <Plus size={16} /> List your gear
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20">
-        <div className="container-x">
-          <div className="border border-ink/10 bg-surface p-7 sm:p-10">
-            <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
-              <div>
-                <span className="eyebrow">Across the island</span>
-                <h3 className="display mt-4 text-3xl text-ink sm:text-4xl">Renting where you actually are.</h3>
-                <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">Find providers in the cities people shoot, build, camp and celebrate in.</p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {['Colombo', 'Kandy', 'Galle', 'Negombo', 'Kurunegala'].map((c) => (
-                  <Link key={c} to={`/rent/all/${c.toLowerCase()}`} className="chip">
-                    <MapPin size={13} className="text-accent" /> {c}
-                  </Link>
-                ))}
-              </div>
+            <div className="flex flex-wrap gap-2">
+              {['Colombo', 'Kandy', 'Galle', 'Negombo', 'Kurunegala'].map((c) => (
+                <Link key={c} to={`/rent/all/${c.toLowerCase()}`} className="chip">
+                  <MapPin size={13} className="text-accent" /> {c}
+                </Link>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="pb-8">
+      <section className="py-16 sm:py-20">
         <div className="container-x">
-          <div className="relative overflow-hidden border border-ink/10 bg-[#EAE1D1] p-8 sm:p-12">
-            <div className="pointer-events-none absolute -right-10 -top-10 font-display text-[180px] font-bold leading-none text-ink/[0.04]">LR</div>
-            <div className="relative grid items-start gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-              <div>
-                <span className="eyebrow">For providers</span>
-                <h2 className="display mt-4 max-w-xl text-3xl text-ink sm:text-5xl">Have gear sitting idle? Put it to work.</h2>
-                <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-muted">
-                  List your cameras, tools or equipment on LankaRent for free and get discovered by customers across Sri Lanka. You keep 100% of every rental.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Link to="/list-gear" className="btn btn-brand">List your gear — free <ArrowRight size={16} /></Link>
-                  <Link to="/contact" className="btn btn-outline">Talk to us</Link>
-                </div>
+          <div className="grid gap-0 border-[1.5px] border-ink bg-surface lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="border-b border-ink/15 p-7 sm:p-10 lg:border-b-0 lg:border-r">
+              <span className="eyebrow">For providers</span>
+              <h2 className="display mt-4 max-w-xl text-4xl text-ink sm:text-6xl">GOT GEAR SITTING IDLE?</h2>
+              <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted">
+                List your cameras, tools or equipment on LankaRent for free. Get found by people already looking to rent. Keep 100% of what you earn.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link to="/list-gear" className="btn btn-brand">List your gear <ArrowRight size={16} /></Link>
+                <Link to="/contact" className="btn btn-outline">Talk to us</Link>
               </div>
-              <div className="grid gap-px border border-ink/10 bg-ink/10">
+            </div>
+            <div className="bg-accent p-7 text-white sm:p-10">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/70">Provider perks</p>
+              <div className="mt-6 space-y-5">
                 {[
-                  ['Islandwide reach', 'Customers find you by category and location.'],
-                  ['Direct calls', 'No commissions or payment middlemen.'],
-                  ['Free to list', 'Upgrade to featured placement anytime.'],
-                ].map(([t, d]) => (
-                  <div key={t} className="bg-[#F6F1E8] p-5">
-                    <div className="flex items-center gap-2 text-sm font-bold text-ink"><span className="h-1.5 w-1.5 rounded-full bg-accent" />{t}</div>
-                    <div className="mt-1.5 pl-3.5 text-[13px] leading-relaxed text-muted">{d}</div>
+                  ['Free listing', 'No setup cost. No monthly fee to be listed.'],
+                  ['Direct leads', 'Customers call or WhatsApp you directly.'],
+                  ['Local visibility', 'Show up by category and area across Sri Lanka.'],
+                ].map((x) => (
+                  <div key={x[0]} className="border-t border-white/20 pt-4">
+                    <div className="font-display text-xl font-bold tracking-[-0.02em]">{x[0]}</div>
+                    <div className="mt-1 text-sm text-white/75">{x[1]}</div>
                   </div>
                 ))}
               </div>
