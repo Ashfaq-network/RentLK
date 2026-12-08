@@ -26,7 +26,7 @@ export default function Faq() {
         <div className="mt-8 space-y-3">
           {faqs.map(([q, a], i) => (
             <Reveal key={q} delay={i * 0.04}>
-              <details className="rounded-2xl border border-line bg-surface p-5 shadow-card">
+              <details className="border border-ink/10 bg-surface p-5 shadow-card">
                 <summary className="cursor-pointer list-none font-display text-lg font-semibold text-ink">{q}</summary>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{a}</p>
               </details>

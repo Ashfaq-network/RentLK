@@ -4,7 +4,7 @@ import Reveal from '@components/Reveal'
 import Seo from '@components/Seo'
 
 const values = [
-  { icon: Users, color: '#111111', title: 'Access over ownership', text: 'Most gear gets used a handful of times. Renting makes it affordable and sustainable.' },
+  { icon: Users, color: '#12343B', title: 'Access over ownership', text: 'Most gear gets used a handful of times. Renting makes it affordable and sustainable.' },
   { icon: BadgeCheck, color: '#00a32a', title: 'Local and direct', text: 'We connect you straight to real businesses — no middlemen, no hidden markups.' },
   { icon: MapPin, color: '#dba617', title: 'Built for Sri Lanka', text: 'From Colombo studios to Galle beaches and Kandy events, gear is closer than you think.' },
 ]
@@ -29,9 +29,9 @@ export default function About() {
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {values.map((v, i) => (
             <Reveal key={v.title} delay={i * 0.05}>
-              <div className="h-full rounded-2xl border border-line bg-surface p-6 shadow-card">
+              <div className="h-full border border-ink/10 bg-surface p-6 shadow-card">
                 <span
-                  className="grid h-12 w-12 place-items-center rounded-xl"
+                  className="grid h-12 w-12 place-items-center rounded-sm"
                   style={{ background: `${v.color}14`, color: v.color }}
                 >
                   <v.icon size={22} />
@@ -43,7 +43,7 @@ export default function About() {
           ))}
         </div>
 
-        <div className="mt-12 grid gap-8 rounded-2xl border border-line bg-surface p-8 shadow-card md:grid-cols-2 md:p-12">
+        <div className="mt-12 grid gap-8 border border-ink/10 bg-surface p-8 shadow-card md:grid-cols-2 md:p-12">
           <div>
             <span className="eyebrow">How it works</span>
             <h2 className="display mt-3 text-3xl text-ink sm:text-4xl">A directory, not a rental company.</h2>
@@ -64,8 +64,8 @@ export default function About() {
               ['Islandwide', 'Colombo, Kandy, Galle, Jaffna and beyond.'],
               ['Verified where possible', 'We highlight providers with confirmed details.'],
             ].map(([t, d], i) => (
-              <div key={t} className="flex items-start gap-3 rounded-xl border border-line bg-canvas p-4">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent-soft text-[11px] font-bold text-ink">
+              <div key={t} className="flex items-start gap-3 rounded-sm border border-line bg-canvas p-4">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-sm bg-accent-soft text-[11px] font-bold text-ink">
                   {i + 1}
                 </span>
                 <div>
@@ -77,7 +77,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="mx-auto mt-10 flex max-w-3xl items-start gap-3 rounded-2xl border border-line bg-accent-soft p-5 text-xs leading-relaxed text-muted">
+        <div className="mx-auto mt-10 flex max-w-3xl items-start gap-3 border border-ink/10 bg-accent-soft p-5 text-xs leading-relaxed text-muted">
           <Info size={16} className="mt-0.5 shrink-0 text-ink" />
           <p>
             Provider names and contact details on LankaRent are compiled from publicly available

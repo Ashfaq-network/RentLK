@@ -46,7 +46,7 @@ export default function ItemCard({ item, index = 0 }) {
                 <span className="ml-1 text-[11px] font-medium text-muted">/ day</span>
               </div>
             </div>
-            <span className="rounded-full bg-accent px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-ink">
+            <span className="rounded-sm bg-accent px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-[#fffaf6]">
               {providers.length} providers
             </span>
           </div>

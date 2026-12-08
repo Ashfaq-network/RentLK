@@ -71,7 +71,7 @@ export default function RentLanding() {
             {list.map((item, i) => <ItemCard key={item.id} item={item} index={i} />)}
           </div>
         ) : (
-          <div className="my-12 rounded-2xl border border-line bg-surface p-10 text-center shadow-card">
+          <div className="my-12 border border-ink/10 bg-surface p-10 text-center shadow-card">
             <Search size={24} className="mx-auto text-muted" />
             <h2 className="display mt-4 text-2xl text-ink">No listings in this area yet</h2>
             <p className="mt-2 text-sm text-muted">Try another area or browse all available gear.</p>

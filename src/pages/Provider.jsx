@@ -35,7 +35,7 @@ export default function Provider() {
       />
       <section className="container-x">
         <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
-          <div className="rounded-3xl border border-line bg-surface p-7 shadow-card sm:p-8">
+          <div className="border border-ink/10 bg-surface p-7 shadow-card sm:p-8">
             <div className="flex flex-wrap items-center gap-2">
               <span className="eyebrow">Provider profile</span>
               {provider.verified && (
@@ -74,11 +74,11 @@ export default function Provider() {
             )}
           </div>
 
-          <div className="rounded-3xl border border-line bg-accent-soft p-7 sm:p-8">
+          <div className="border border-ink/10 bg-surface-alt p-7 sm:p-8">
             <h2 className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink">Before you rent</h2>
             <div className="mt-4 space-y-3 text-sm text-ink-soft">
               {['Confirm availability, total price, deposit and delivery/pickup.', 'Inspect equipment condition before paying.', 'Provider details are from public listings; verify directly.'].map((t) => (
-                <div key={t} className="flex gap-3 rounded-xl bg-surface/70 p-3">
+                <div key={t} className="flex gap-3 rounded-sm bg-surface/70 p-3">
                   <Info size={15} className="mt-0.5 shrink-0 text-ink" />
                   <span>{t}</span>
                 </div>

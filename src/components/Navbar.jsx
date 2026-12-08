@@ -28,18 +28,21 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || open
-          ? 'border-b border-line bg-surface/85 backdrop-blur-xl'
-          : 'border-b border-transparent'
+          ? 'border-b border-line/80 bg-canvas/92 backdrop-blur-md'
+          : 'border-b border-transparent bg-transparent'
       }`}
     >
       <nav className="container-x flex h-16 items-center justify-between gap-3 md:h-[72px]">
-        <Link to="/" className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-ink text-[17px] font-extrabold text-accent shadow-card">
+        <Link to="/" className="group flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-sm border border-ink/15 bg-ink text-[18px] font-black text-canvas shadow-card transition-transform duration-200 group-hover:-rotate-3" style={{fontFamily:'var(--font-display)'}}>
             L
           </span>
-          <span className="font-display text-[19px] font-extrabold tracking-tight">
-            Lanka<span className="bg-accent px-1 text-ink">Rent</span>
-          </span>
+          <div className="leading-none">
+            <span className="block font-display text-[22px] font-bold tracking-tight text-ink">
+              Lanka<span className="text-accent">Rent</span>
+            </span>
+            <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.22em] text-muted">Rent • Use • Return</span>
+          </div>
         </Link>
 
         <div className="hidden items-center gap-7 md:flex">
@@ -92,7 +95,7 @@ export default function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="overflow-hidden border-t border-line bg-surface md:hidden"
+            className="overflow-hidden border-t border-line bg-canvas/98 md:hidden"
           >
             <div className="container-x flex flex-col py-3">
               {links.map((l) =>

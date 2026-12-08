@@ -34,7 +34,7 @@ function ProviderRow({ provider, item, index, forceReveal }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.4, delay: index * 0.04 }}
-      className="rounded-2xl border border-line bg-surface p-4 shadow-card sm:p-5"
+      className="border border-ink/10 bg-surface p-4 shadow-card sm:p-5"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
@@ -93,7 +93,7 @@ function ProviderRow({ provider, item, index, forceReveal }) {
               key={p}
               href={`tel:${p.replace(/\s/g, '')}`}
               onClick={() => track('call_alt')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs text-ink hover:border-ink hover:text-ink"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs text-ink hover:border-ink/50 hover:text-ink"
             >
               <Phone size={11} /> {p}
             </a>
@@ -188,9 +188,9 @@ export default function ItemDetail() {
 
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
+            <div className="overflow-hidden border border-ink/10 bg-surface shadow-card">
               <div className="flex aspect-[16/11] w-full flex-col items-center justify-center bg-grid p-8 text-center">
-                <span className="grid h-20 w-20 place-items-center rounded-2xl border border-line bg-surface text-ink shadow-card">
+                <span className="grid h-20 w-20 place-items-center border border-ink/10 bg-surface text-ink shadow-card">
                   <CategoryIcon name={category?.icon} size={40} />
                 </span>
                 <span className="mt-5 inline-flex rounded-full bg-accent px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink">
@@ -221,14 +221,14 @@ export default function ItemDetail() {
                 {item.description}
               </p>
 
-              <div className="mt-8 rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-6">
+              <div className="mt-8 border border-ink/10 bg-surface p-5 shadow-card sm:p-6">
                 <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink">
                   What's included
                 </h3>
                 <div className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                   {item.specs.map((s) => (
                     <div key={s} className="flex items-center gap-2.5 text-sm text-ink-soft">
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent-soft text-ink">
+                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-sm bg-accent-soft text-accent">
                         <Check size={12} strokeWidth={3} />
                       </span>
                       {s}
@@ -240,7 +240,7 @@ export default function ItemDetail() {
           </div>
 
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-2xl border border-line bg-surface p-6 shadow-card">
+            <div className="border border-ink/10 bg-surface p-6 shadow-card">
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">
                 Starting from
               </span>

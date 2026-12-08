@@ -1,12 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f5f5f3"/>
-  <rect x="40" y="40" width="1120" height="550" rx="28" fill="#ffffff" stroke="#e4e4e0"/>
-  <rect x="80" y="80" width="72" height="72" rx="18" fill="#111111"/>
-  <text x="116" y="128" text-anchor="middle" font-size="42" font-family="Arial, sans-serif" font-weight="700" fill="#c8f135">R</text>
-  <text x="170" y="128" font-size="44" font-family="Arial, sans-serif" font-weight="700" fill="#111111">LankaRent</text>
-  <text x="80" y="260" font-size="76" font-family="Arial, sans-serif" font-weight="800" fill="#111111">Rent anything.</text>
-  <rect x="80" y="292" width="430" height="28" fill="#c8f135" opacity="0.75"/>
-  <text x="80" y="350" font-size="76" font-family="Arial, sans-serif" font-weight="800" fill="#111111">Own nothing.</text>
-  <text x="80" y="420" font-size="30" font-family="Arial, sans-serif" fill="#666660">Cameras, tools, camping &amp; event gear across Sri Lanka.</text>
-  <text x="80" y="510" font-size="22" font-family="Arial, sans-serif" fill="#111111">lankarent.vercel.app</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <style>
+      .display { font-family: Georgia, 'Times New Roman', serif; }
+      .sans { font-family: Arial, Helvetica, sans-serif; }
+    </style>
+  </defs>
+  <rect width="1200" height="630" fill="#F6F1E8"/>
+  <rect x="0" y="0" width="1200" height="630" fill="none" stroke="#D8D1C3"/>
+  <g opacity="0.18" stroke="#12343B" stroke-width="1">
+    <line x1="80" y1="0" x2="80" y2="630"/><line x1="160" y1="0" x2="160" y2="630"/><line x1="240" y1="0" x2="240" y2="630"/>
+    <line x1="320" y1="0" x2="320" y2="630"/><line x1="400" y1="0" x2="400" y2="630"/><line x1="480" y1="0" x2="480" y2="630"/>
+    <line x1="560" y1="0" x2="560" y2="630"/><line x1="640" y1="0" x2="640" y2="630"/><line x1="720" y1="0" x2="720" y2="630"/>
+    <line x1="800" y1="0" x2="800" y2="630"/><line x1="880" y1="0" x2="880" y2="630"/><line x1="960" y1="0" x2="960" y2="630"/>
+    <line x1="1040" y1="0" x2="1040" y2="630"/><line x1="1120" y1="0" x2="1120" y2="630"/>
+  </g>
+  <circle cx="980" cy="280" r="260" fill="none" stroke="#12343B" stroke-opacity="0.08" stroke-width="1.5"/>
+  <circle cx="980" cy="280" r="170" fill="none" stroke="#D96C4F" stroke-opacity="0.18" stroke-width="1.5"/>
+  <rect x="760" y="120" width="320" height="390" rx="2" fill="#12343B"/>
+  <text x="792" y="168" class="sans" font-size="11" font-weight="700" letter-spacing="4" fill="#D96C4F">THE SIMPLE WAY</text>
+  <text x="792" y="235" class="display" font-size="44" font-weight="700" fill="#F6F1E8">Rent anything.</text>
+  <text x="792" y="285" class="display" font-size="44" font-weight="700" fill="#F6F1E8">Own nothing.</text>
+  <line x1="792" y1="325" x2="1048" y2="325" stroke="#F6F1E8" stroke-opacity="0.15"/>
+  <text x="792" y="365" class="sans" font-size="14" fill="#F6F1E8" fill-opacity="0.72">01  Browse gear</text>
+  <text x="792" y="400" class="sans" font-size="14" fill="#F6F1E8" fill-opacity="0.72">02  Call provider directly</text>
+  <text x="792" y="435" class="sans" font-size="14" fill="#F6F1E8" fill-opacity="0.72">03  Rent &amp; return</text>
+  <rect x="792" y="458" width="130" height="30" rx="2" fill="#D96C4F"/>
+  <text x="857" y="478" text-anchor="middle" class="sans" font-size="11" font-weight="700" letter-spacing="2" fill="#FFF9F6">FIND GEAR</text>
+
+  <text x="84" y="108" class="sans" font-size="13" font-weight="700" letter-spacing="6" fill="#D96C4F">SRI LANKA&apos;S RENTAL DIRECTORY</text>
+  <text x="80" y="220" class="display" font-size="96" font-weight="700" fill="#12343B">Borrow well.</text>
+  <text x="80" y="320" class="display" font-size="96" font-weight="700" fill="#D96C4F" font-style="italic">Own less.</text>
+  <text x="84" y="390" class="sans" font-size="24" fill="#5F6F6B">Cameras, tools, camping &amp; event gear — from real local providers.</text>
+  <line x1="84" y1="450" x2="520" y2="450" stroke="#12343B" stroke-opacity="0.15"/>
+  <text x="84" y="500" class="sans" font-size="16" font-weight="700" letter-spacing="3" fill="#12343B">LANKARENT.VERCEL.APP</text>
+  <circle cx="360" cy="495" r="3" fill="#D96C4F"/>
+  <text x="378" y="500" class="sans" font-size="14" fill="#5F6F6B">No accounts. No booking fees.</text>
 </svg>
